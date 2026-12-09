@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesim · Celular no litoral</title>
+<meta name="description" content="Loja de iPhone em Penha, SC: aparelhos novos e seminovos, assistência técnica e acessórios. Fale com a Pesim pelo WhatsApp.">
+<meta name="theme-color" content="#050B10">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://pesim.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Pesim">
+<meta property="og:url" content="https://pesim.com.br/">
+<meta property="og:title" content="Pesim · Celular no litoral">
+<meta property="og:description" content="Loja de iPhone em Penha, SC: aparelhos novos e seminovos, assistência técnica e acessórios. Fale com a Pesim pelo WhatsApp.">
+<meta property="og:image" content="https://pesim.com.br/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da Pesim: bandeira branca sobre fundo azul">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pesim · Celular no litoral">
+<meta name="twitter:description" content="Loja de iPhone em Penha, SC: aparelhos novos e seminovos, assistência técnica e acessórios. Fale com a Pesim pelo WhatsApp.">
+<meta name="twitter:image" content="https://pesim.com.br/assets/og-1200x630.png">
+
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Jost:wght@500;600&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Pesim",
+  "legalName": "Pesim Imports Comercio Ltda",
+  "taxID": "48.050.713/0001-96",
+  "description": "Loja de iPhone em Penha, SC: aparelhos novos e seminovos, assistência técnica e acessórios.",
+  "url": "https://pesim.com.br",
+  "image": "https://pesim.com.br/assets/og-1200x630.png",
+  "logo": "https://pesim.com.br/assets/icon-512.png",
+  "telephone": "+5547991130102",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rod. Paulo Stuart Wright, 239 - Centro",
+    "addressLocality": "Penha",
+    "addressRegion": "SC",
+    "postalCode": "88385-000",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://www.instagram.com/pesim.sc/",
+    "https://youtu.be/DRdm_w9K2hU"
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --fundo: #050B10;
+    --azul: #0046F5;
+    --azul-claro: #3d7bff;
+    --verde: #30D158;
+    --texto: #fff;
+    --texto-2: rgba(255, 255, 255, .72);
+    --texto-3: rgba(255, 255, 255, .5);
+    --tom-1: rgba(255, 255, 255, .06);
+    --tom-2: rgba(255, 255, 255, .09);
+    --tom-3: rgba(255, 255, 255, .12);
+    --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px -12px rgba(0, 0, 0, .6);
+    --titulo: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+    --corpo: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --mola: cubic-bezier(.2, .8, .2, 1);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--fundo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+      radial-gradient(160% 60% at 50% 120%, rgba(0, 70, 245, .28), rgba(0, 70, 245, 0) 60%),
+      var(--fundo);
+    color: var(--texto-2);
+    font: 400 15px/1.5 var(--corpo);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img, svg, iframe { display: block; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  h1, h2 { margin: 0; color: var(--texto); font-family: var(--titulo); text-wrap: balance; }
+
+  .coluna {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding:
+      max(36px, calc(env(safe-area-inset-top) + 20px))
+      max(16px, calc(env(safe-area-inset-right) + 12px))
+      max(28px, calc(env(safe-area-inset-bottom) + 16px))
+      max(16px, calc(env(safe-area-inset-left) + 12px));
+  }
+
+  /* Cabeçalho */
+  .topo { text-align: center; }
+  .avatar {
+    width: 96px; height: 96px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .08), 0 12px 28px -12px rgba(0, 0, 0, .9);
+    background: #10161c;
+  }
+  .nome {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+  }
+  .nome sup {
+    font-size: .38em;
+    font-weight: 500;
+    opacity: .6;
+    vertical-align: top;
+    position: relative;
+    top: .2em;
+    margin-left: .08em;
+  }
+  .lema {
+    margin-top: 6px;
+    color: var(--texto);
+    font: 500 19px/1.3 var(--titulo);
+  }
+  .local {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--texto-2);
+  }
+  .horizonte {
+    position: relative;
+    left: -6px; /* compensação ótica: o começo preto some no fundo */
+    width: 104px; height: 2px;
+    margin: 22px auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #000 0%, #0046F5 55%, #fff 100%);
+  }
+
+  /* Botões */
+  .links {
+    display: grid;
+    gap: 10px;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .botao {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 8px 14px 8px 18px;
+    border-radius: 14px;
+    background: var(--tom-1);
+    box-shadow: var(--sombra);
+    color: var(--texto);
+    touch-action: manipulation;
+    transition: transform 150ms var(--mola), background-color 150ms ease;
+  }
+  .botao:active { transform: scale(.98); background: var(--tom-2); }
+  .botao .icone { flex: none; width: 20px; height: 20px; opacity: .85; }
+  .rotulo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .rotulo small {
+    margin-top: 1px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--texto-3);
+  }
+  .rotulo .apagado { color: var(--texto-3); font-weight: 400; }
+  .seta { flex: none; width: 16px; height: 16px; opacity: .35; }
+
+  .botao.principal { background: var(--azul); }
+  .botao.principal .icone { opacity: 1; }
+  .botao.principal .seta { opacity: .6; }
+  .botao.principal:active { background: #003fdc; }
+
+  .botao.menor { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+  .botao.menor .rotulo { font-size: 15px; line-height: 1.3; }
+  .botao.menor .rotulo small { font-size: 12px; margin-top: 0; }
+
+  @media (hover: hover) {
+    .botao:hover { background: var(--tom-2); }
+    .botao.principal:hover { background: #0a52ff; }
+  }
+
+  /* Seções */
+  .secao { margin-top: 44px; }
+  .secao h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .cartao {
+    border-radius: 24px;
+    background: var(--tom-1);
+    box-shadow: var(--sombra);
+  }
+
+  /* Nossa história */
+  .historia { padding: 20px 20px 8px; }
+  .historia p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--texto-2);
+    text-wrap: pretty;
+  }
+  .historia p + p { margin-top: 12px; }
+  .ver-video {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    margin-top: 8px;
+    color: var(--azul-claro);
+    font-weight: 500;
+    touch-action: manipulation;
+    transition: transform 150ms var(--mola), opacity 150ms ease;
+  }
+  .ver-video:active { transform: scale(.98); opacity: .8; }
+  .ver-video .play {
+    display: grid; place-items: center;
+    flex: none;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(61, 123, 255, .16);
+  }
+  .ver-video .play svg { width: 10px; height: 10px; margin-left: 2px; }
+  @media (hover: hover) { .ver-video:hover { opacity: .85; } }
+
+  /* A loja */
+  .loja { padding: 8px; }
+  .linha {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 10px 6px 10px 12px;
+  }
+  .linha > .icone { flex: none; width: 20px; height: 20px; color: var(--texto-3); align-self: flex-start; margin-top: 1px; }
+  .linha.centro > .icone { align-self: center; margin-top: 0; }
+  .linha .conteudo { flex: 1; min-width: 0; }
+  .linha .principal-linha { display: block; color: var(--texto); font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .linha .secundaria { display: block; color: var(--texto-2); font-size: 14px; line-height: 1.4; }
+  a.linha {
+    border-radius: 16px;
+    touch-action: manipulation;
+    transition: transform 150ms var(--mola), background-color 150ms ease;
+  }
+  a.linha:active { transform: scale(.98); background: var(--tom-1); }
+  @media (hover: hover) { a.linha:hover { background: var(--tom-1); } }
+  address { font-style: normal; }
+  .tel { color: var(--azul-claro); font-size: 15px; font-weight: 500; }
+
+  .acoes { display: flex; gap: 8px; padding: 2px 0 0; }
+  .acoes .pilula { flex: 1 1 0; min-width: 0; justify-content: center; }
+
+  .pilula {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--tom-2);
+    color: var(--texto);
+    font: 500 14px/1 var(--corpo);
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 150ms var(--mola), background-color 150ms ease, color 150ms ease;
+  }
+  .pilula svg { flex: none; width: 16px; height: 16px; color: var(--azul-claro); }
+  .pilula:active { transform: scale(.96); background: var(--tom-3); }
+  .pilula.ok, .pilula.ok svg { color: var(--verde); }
+  .pilula[hidden] { display: none; }
+  @media (hover: hover) { .pilula:hover { background: var(--tom-3); } }
+
+  .mapa {
+    position: relative;
+    height: 180px;
+    margin-top: 8px;
+    border-radius: 16px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #161d24;
+  }
+  .mapa iframe {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    border: 0;
+    filter: invert(.92) hue-rotate(180deg) saturate(.6);
+  }
+
+  /* Rodapé */
+  .rodape {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--texto-3);
+  }
+  .rodape img { width: auto; height: 20px; margin: 0 auto 14px; opacity: .4; }
+  .rodape .inteiro { white-space: nowrap; }
+  @media (max-width: 459px) {
+    .rodape .inteiro { display: block; }
+    .rodape .ponto { display: none; }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Foco: o único contorno da página */
+  a:focus-visible, button:focus-visible, iframe:focus-visible {
+    outline: 2px solid var(--azul-claro);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .coluna { padding-top: 88px; padding-bottom: 48px; }
+    .secao { margin-top: 52px; }
+    .rodape { margin-top: 72px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+    .botao:active, .pilula:active, .ver-video:active, a.linha:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 20.5l1.35-4.05A8.5 8.5 0 1 1 7.9 19.4z"/>
+      <path d="M9.6 8.1l1.3-.1.8 1.9-.9 1a4.6 4.6 0 0 0 2.3 2.3l1-.9 1.9.8-.1 1.3c-.3.3-.9.6-1.6.6-3.5 0-5.3-1.8-5.3-5.3 0-.7.3-1.3.6-1.6z" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+      <circle cx="12" cy="12" r="3.8"/>
+      <circle cx="17" cy="7" r=".6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+      <circle cx="12" cy="10" r="2.4"/>
+    </symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.8 4.1A5 5 0 0 0 10.9 10.4L4.2 17.1a1.9 1.9 0 0 0 2.7 2.7l6.7-6.7A5 5 0 0 0 19.9 6.2l-2.6 2.6-2.1-2.1z"/>
+    </symbol>
+    <symbol id="i-troca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="5" width="19" height="14" rx="4.5"/>
+      <path d="M10.3 9.4v5.2l4.4-2.6z"/>
+    </symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3.5h2.6l1.6 4.1-2.1 1.3a10.5 10.5 0 0 0 7 7l1.3-2.1 4.1 1.6V18a2.5 2.5 0 0 1-2.6 2.5A15.5 15.5 0 0 1 3.5 6.1 2.5 2.5 0 0 1 6 3.5z"/>
+    </symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/>
+      <path d="M15 5.5V5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2H6"/>
+    </symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 5.5 15.5 12 9 18.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="coluna">
+
+  <header class="topo">
+    <img class="avatar" src="assets/avatar-400.png" width="96" height="96" alt="">
+    <h1 class="nome">Pesim<sup aria-hidden="true">®</sup></h1>
+    <p class="lema">Celular no litoral</p>
+    <p class="local">Penha · Santa Catarina · desde 2022</p>
+    <div class="horizonte" aria-hidden="true"></div>
+  </header>
+
+  <nav aria-label="Links da Pesim">
+    <ul class="links">
+      <li>
+        <a class="botao principal" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          <span class="rotulo">Falar no WhatsApp</span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="botao" href="https://www.instagram.com/pesim.sc/" target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>
+          <span class="rotulo"><span>Instagram <span class="apagado">@pesim.sc</span></span></span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="botao" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000" target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>
+          <span class="rotulo">Como chegar</span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="botao" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone." target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg>
+          <span class="rotulo">Assistência técnica <small>Tela, bateria e reparos de iPhone</small><span class="sr-only"> (abre o WhatsApp)</span></span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="botao" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca." target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#i-troca"/></svg>
+          <span class="rotulo">Vender ou trocar meu iPhone <small>Avaliamos o seu usado</small><span class="sr-only"> (abre o WhatsApp)</span></span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="botao" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg>
+          <span class="rotulo">YouTube</span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="secao" aria-labelledby="t-historia">
+    <h2 id="t-historia">Nossa história</h2>
+    <div class="cartao historia">
+      <p>A Pesim nasceu em Penha, no litoral norte de Santa Catarina, pelas mãos do Pedro Souza, que começou a empreender aos 16 anos vendendo celulares. Em 2022 virou loja de verdade: a Pesim Imports.</p>
+      <p>Hoje somos referência em iPhone na região: aparelhos novos e seminovos revisados, assistência técnica especializada, acessórios e garantia própria, com atendimento próximo e sem letra miúda.</p>
+      <p>Mais de 19 mil pessoas acompanham a Pesim no Instagram. Se você está em Penha, Piçarras, Navegantes, Itajaí ou Balneário Camboriú, vem tomar um café com a gente.</p>
+      <a class="ver-video" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z" fill="currentColor"/></svg></span>
+        Como comecei a Pesim aos 16 anos
+      </a>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-loja">
+    <h2 id="t-loja">A loja</h2>
+    <div class="cartao loja">
+
+      <div class="linha">
+        <svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>
+        <address class="conteudo">
+          <span class="principal-linha">Rod. Paulo Stuart Wright, 239</span>
+          <span class="secundaria">Centro · Penha, SC · 88385-000</span>
+        </address>
+      </div>
+
+      <a class="linha centro" href="tel:+5547991130102" aria-label="Ligar para (47) 99113-0102">
+        <svg class="icone" aria-hidden="true"><use href="#i-telefone"/></svg>
+        <span class="conteudo tel">(47) 99113-0102</span>
+      </a>
+
+      <div class="acoes">
+        <button class="pilula" id="copiar" type="button" hidden>
+          <svg aria-hidden="true"><use href="#i-copiar"/></svg><span class="pilula-texto">Copiar endereço</span>
+        </button>
+        <a class="pilula" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+          <svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span>
+        </a>
+      </div>
+      <p class="sr-only" role="status" id="copiar-status"></p>
+
+      <div class="mapa">
+        <iframe title="Mapa da loja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Penha%20-%20SC&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-mais">
+    <h2 id="t-mais">Mais</h2>
+    <a class="botao menor" href="https://www.instagram.com/timemobilidade" target="_blank" rel="noopener">
+      <svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>
+      <span class="rotulo">Time Mobilidade <small>Scooters e bikes elétricas</small></span>
+      <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+    </a>
+  </section>
+
+  <footer class="rodape">
+    <img src="assets/bandeira-branca.png" width="19" height="20" alt="">
+    <p><span class="inteiro">Pesim Imports Comercio Ltda</span><span class="ponto"> · </span><span class="inteiro">CNPJ 48.050.713/0001-96</span></p>
+    <p><span class="inteiro">Rodovia Paulo Stuart Wright, 239, Sala 201,</span> <span class="inteiro">Centro, Penha/SC, CEP 88385-000</span><span class="ponto"> · </span><span class="inteiro">(47) 99113-0102</span></p>
+  </footer>
+
+</main>
+
+<script>
+  // iPhone: sem um touchstart registrado o Safari não aplica o :active (o "afundar" do toque)
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  (function () {
+    var botao = document.getElementById('copiar');
+    if (!botao || !navigator.clipboard || !navigator.clipboard.writeText) return;
+    var texto = botao.querySelector('.pilula-texto');
+    var aviso = document.getElementById('copiar-status');
+    var original = texto.textContent;
+    var relogio;
+    function voltar(ms) {
+      clearTimeout(relogio);
+      relogio = setTimeout(function () {
+        botao.classList.remove('ok');
+        texto.textContent = original;
+        aviso.textContent = '';
+      }, ms);
+    }
+    botao.hidden = false;
+    botao.addEventListener('click', function () {
+      navigator.clipboard.writeText('Rod. Paulo Stuart Wright, 239 - Centro, Penha - SC, 88385-000').then(function () {
+        botao.classList.add('ok');
+        texto.innerHTML = 'Copiado <span aria-hidden="true">✓</span>';
+        aviso.textContent = 'Endereço copiado.';
+        voltar(2000);
+      }, function () {
+        texto.textContent = 'Segure o texto';
+        aviso.textContent = 'Não deu para copiar. Toque e segure o endereço para copiar.';
+        voltar(4000);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
