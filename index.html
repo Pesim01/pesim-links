@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pesim · Celular no litoral</title>
+<title>Pesim: celular no litoral</title>
 <meta name="description" content="Loja de iPhone em Penha, SC: aparelhos novos e seminovos, assistência técnica e acessórios. Fale com a Pesim pelo WhatsApp.">
-<meta name="theme-color" content="#050B10">
+<meta name="theme-color" content="#0A0E1E">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://pesim.com.br/">
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Pesim">
 <meta property="og:url" content="https://pesim.com.br/">
-<meta property="og:title" content="Pesim · Celular no litoral">
+<meta property="og:title" content="Pesim: celular no litoral">
 <meta property="og:description" content="Loja de iPhone em Penha, SC: aparelhos novos e seminovos, assistência técnica e acessórios. Fale com a Pesim pelo WhatsApp.">
 <meta property="og:image" content="https://pesim.com.br/assets/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo da Pesim: bandeira branca sobre fundo azul">
+<meta property="og:image:alt" content="Pesim, celular no litoral: bandeira branca e a linha do horizonte sobre fundo azul">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pesim · Celular no litoral">
+<meta name="twitter:title" content="Pesim: celular no litoral">
 <meta name="twitter:description" content="Loja de iPhone em Penha, SC: aparelhos novos e seminovos, assistência técnica e acessórios. Fale com a Pesim pelo WhatsApp.">
 <meta name="twitter:image" content="https://pesim.com.br/assets/og-1200x630.png">
 
@@ -30,7 +30,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Jost:wght@500;600&display=swap">
+<link rel="preconnect" href="https://nexo-erp-production.up.railway.app" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Urbanist:wght@400;500;600&display=swap">
+
+<script>
+  // Com JavaScript, a página espera o conteúdo (no máximo 500 ms) antes de aparecer.
+  // Rede de segurança: se algo travar, aparece de qualquer jeito em 1,5 s.
+  document.documentElement.classList.add('js');
+  setTimeout(function () { document.documentElement.classList.add('pronta'); }, 1500);
+</script>
 
 <script type="application/ld+json">
 {
@@ -46,7 +54,7 @@
   "telephone": "+5547991130102",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Rod. Paulo Stuart Wright, 239 - Centro",
+    "streetAddress": "Rodovia Paulo Stuart Wright, 239, Sala 201 - Centro",
     "addressLocality": "Penha",
     "addressRegion": "SC",
     "postalCode": "88385-000",
@@ -61,257 +69,319 @@
 
 <style>
   :root {
-    --fundo: #050B10;
+    --tinta: #0A0E1E;
     --azul: #0046F5;
-    --azul-claro: #3d7bff;
+    --azul-claro: #4D7CFF;
     --verde: #30D158;
     --texto: #fff;
-    --texto-2: rgba(255, 255, 255, .72);
-    --texto-3: rgba(255, 255, 255, .5);
-    --tom-1: rgba(255, 255, 255, .06);
-    --tom-2: rgba(255, 255, 255, .09);
-    --tom-3: rgba(255, 255, 255, .12);
-    --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px -12px rgba(0, 0, 0, .6);
-    --titulo: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
-    --corpo: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --texto-2: rgba(255, 255, 255, .74);
+    --texto-3: rgba(255, 255, 255, .56);
+    --vidro: .46;          /* o script ajusta conforme a claridade da foto */
+    --veu-topo: .5;
+    --escurecer: 0;
+    --titulo: "Unbounded", "Avenir Next", "Futura", sans-serif;
+    --corpo: "Urbanist", "Avenir Next", "Helvetica Neue", sans-serif;
+    --saida: cubic-bezier(.16, 1, .3, 1);
     --mola: cubic-bezier(.2, .8, .2, 1);
+    --margem: max(16px, env(safe-area-inset-left));
+    --margem-d: max(16px, env(safe-area-inset-right));
+    --espiar: clamp(212px, 30svh, 290px); /* quanto da pilha aparece na primeira tela */
     color-scheme: dark;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { background: var(--fundo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html {
+    background: var(--tinta);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-color: rgba(255, 255, 255, .28) transparent;
+  }
   body {
     margin: 0;
     min-height: 100vh;
     min-height: 100svh;
-    background:
-      radial-gradient(160% 60% at 50% 120%, rgba(0, 70, 245, .28), rgba(0, 70, 245, 0) 60%),
-      var(--fundo);
+    background: transparent; /* o fundo fixo (z-index -1) fica atrás do body; com cor aqui ele sumiria */
     color: var(--texto-2);
     font: 400 15px/1.5 var(--corpo);
-    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
+  ::selection { background: rgba(77, 124, 255, .45); color: #fff; }
   img, svg, iframe { display: block; }
   a { color: inherit; text-decoration: none; }
   p { margin: 0; }
   h1, h2 { margin: 0; color: var(--texto); font-family: var(--titulo); text-wrap: balance; }
+  [hidden] { display: none !important; }
 
-  .coluna {
+  /* ---------- Fundo: foto em tela cheia, ou o fundo da marca ---------- */
+  .fundo {
+    position: fixed;
+    top: 0; left: 0;
     width: 100%;
-    max-width: 480px;
+    height: 100vh;
+    height: 100lvh; /* altura maior do iPhone: a foto não pula quando a barra do navegador some */
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .fundo-camada, .fundo-camada > *, .veu > * { position: absolute; inset: 0; }
+  .fundo-camada > img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Fundo da marca, como no logo: quase preto no alto, azul subindo de baixo, clarão no canto */
+  .marca {
+    background:
+      radial-gradient(85% 48% at 110% -8%, rgba(255, 255, 255, .78) 0%, rgba(206, 211, 228, .38) 30%, rgba(120, 128, 160, .12) 58%, rgba(0, 0, 0, 0) 80%),
+      radial-gradient(130% 78% at 30% 112%, #3B55FF 0%, rgba(48, 76, 240, .82) 28%, rgba(30, 46, 150, .40) 56%, rgba(10, 14, 30, 0) 84%),
+      linear-gradient(180deg, #141519 0%, #10131D 42%, #111842 100%);
+  }
+  .previa { filter: blur(14px); transform: scale(1.12); }
+  .foto { opacity: 0; transition: opacity 500ms ease; }
+  .foto.carregada { opacity: 1; }
+
+  .veu { position: absolute; inset: 0; display: none; }
+  .com-foto .veu { display: block; }
+  .veu-geral { background: var(--tinta); opacity: var(--escurecer); }
+  .veu-topo {
+    background: linear-gradient(180deg, rgba(10, 14, 30, .92) 0%, rgba(10, 14, 30, .78) 22%, rgba(10, 14, 30, .5) 36%, rgba(10, 14, 30, 0) 58%);
+    opacity: var(--veu-topo);
+  }
+  .veu-base { background: linear-gradient(0deg, rgba(10, 14, 30, .62) 0%, rgba(10, 14, 30, .25) 30%, rgba(10, 14, 30, 0) 55%); }
+  .veu-rolagem { background: rgba(10, 14, 30, .58); opacity: 0; will-change: opacity; }
+
+  /* ---------- Página ---------- */
+  .js .pagina { opacity: 0; }
+  .js.pronta .pagina { opacity: 1; }
+
+  .pagina {
+    width: 100%;
+    max-width: 560px;
     margin: 0 auto;
-    padding:
-      max(36px, calc(env(safe-area-inset-top) + 20px))
-      max(16px, calc(env(safe-area-inset-right) + 12px))
-      max(28px, calc(env(safe-area-inset-bottom) + 16px))
-      max(16px, calc(env(safe-area-inset-left) + 12px));
+    padding: 0 var(--margem-d) 0 var(--margem);
   }
 
-  /* Cabeçalho */
-  .topo { text-align: center; }
-  .avatar {
-    width: 96px; height: 96px;
-    margin: 0 auto 18px;
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, .08), 0 12px 28px -12px rgba(0, 0, 0, .9);
-    background: #10161c;
+  /* Identidade, onde ficaria o relógio da tela de bloqueio */
+  .identidade {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 212px);
+    min-height: calc(100svh - var(--espiar));
+    padding: max(40px, calc(env(safe-area-inset-top) + 24px)) 4px 24px;
   }
+  /* Sombra larga e fraca: invisível em foto escura, segura a leitura em foto clara */
+  .com-foto .identidade-corpo { text-shadow: 0 1px 20px rgba(10, 14, 30, .5); }
+  .bandeira { width: 26px; height: auto; margin: 0 0 18px -1px; }
   .nome {
-    font-size: 34px;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -.01em;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
   }
-  .nome sup {
-    font-size: .38em;
-    font-weight: 500;
-    opacity: .6;
-    vertical-align: top;
-    position: relative;
-    top: .2em;
-    margin-left: .08em;
-  }
-  .lema {
-    margin-top: 6px;
+  .frase {
+    margin-top: 12px;
     color: var(--texto);
-    font: 500 19px/1.3 var(--titulo);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.25;
   }
   .local {
-    margin-top: 6px;
-    font-size: 14px;
-    color: var(--texto-2);
+    margin-top: 4px;
+    color: rgba(255, 255, 255, .8);
+    font-size: 15px;
+    font-weight: 500;
   }
   .horizonte {
-    position: relative;
-    left: -6px; /* compensação ótica: o começo preto some no fundo */
-    width: 104px; height: 2px;
-    margin: 22px auto 0;
+    width: 112px;
+    height: 2px;
+    margin-top: 20px;
     border-radius: 2px;
-    background: linear-gradient(90deg, #000 0%, #0046F5 55%, #fff 100%);
+    background: linear-gradient(90deg, #0A0E1E 0%, #0046F5 55%, #fff 100%);
+    transform-origin: left center;
   }
 
-  /* Botões */
-  .links {
-    display: grid;
-    gap: 10px;
-    margin: 30px 0 0;
-    padding: 0;
-    list-style: none;
+  /* Sem foto não há o que respirar: a pilha sobe para perto da identidade (só no celular) */
+  @media (max-width: 899px) {
+    html:not(.com-foto) .identidade { min-height: 0; padding-bottom: 84px; }
   }
-  .botao {
+
+  /* ---------- Pilha de placas de vidro ---------- */
+  .pilha { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 20px)); }
+  .links { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+  .placa {
+    position: relative;
+    border-radius: 18px;
+    background: rgba(10, 14, 30, var(--vidro));
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .10),
+      0 1px 2px rgba(0, 0, 0, .16),
+      0 12px 32px -14px rgba(0, 0, 0, .55);
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .placa { background: rgba(10, 14, 30, .84); }
+  }
+
+  .link {
     display: flex;
     align-items: center;
     gap: 14px;
     min-height: 56px;
-    padding: 8px 14px 8px 18px;
-    border-radius: 14px;
-    background: var(--tom-1);
-    box-shadow: var(--sombra);
+    padding: 9px 18px 9px 17px;
     color: var(--texto);
     touch-action: manipulation;
-    transition: transform 150ms var(--mola), background-color 150ms ease;
+    transition: transform 160ms var(--mola);
   }
-  .botao:active { transform: scale(.98); background: var(--tom-2); }
-  .botao .icone { flex: none; width: 20px; height: 20px; opacity: .85; }
-  .rotulo {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.3;
+  /* Luz do toque e do mouse: uma camada branca por cima, sem mexer no vidro */
+  .link::after, .pilula::after, .linha-tel::after, .ver-video::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #fff;
+    opacity: 0;
+    transition: opacity 160ms ease;
+    pointer-events: none;
   }
-  .rotulo small {
-    margin-top: 1px;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.3;
-    color: var(--texto-3);
+  .link:active { transform: scale(.98); }
+  .link:active::after { opacity: .08; }
+  .icone {
+    flex: none;
+    width: 22px; height: 22px;
+    color: rgba(255, 255, 255, .92);
   }
-  .rotulo .apagado { color: var(--texto-3); font-weight: 400; }
-  .seta { flex: none; width: 16px; height: 16px; opacity: .35; }
+  .texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .titulo { font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .sub { margin-top: 1px; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--texto-2); }
 
-  .botao.principal { background: var(--azul); }
-  .botao.principal .icone { opacity: 1; }
-  .botao.principal .seta { opacity: .6; }
-  .botao.principal:active { background: #003fdc; }
-
-  .botao.menor { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
-  .botao.menor .rotulo { font-size: 15px; line-height: 1.3; }
-  .botao.menor .rotulo small { font-size: 12px; margin-top: 0; }
+  .link.destaque {
+    min-height: 60px;
+    background: var(--azul);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .16),
+      0 1px 2px rgba(0, 0, 0, .2),
+      0 12px 32px -14px rgba(0, 0, 0, .6);
+  }
+  .link.destaque .icone { color: #fff; }
+  .link.destaque .titulo { font-size: 17px; }
+  .link.destaque .sub { color: rgba(255, 255, 255, .82); }
 
   @media (hover: hover) {
-    .botao:hover { background: var(--tom-2); }
-    .botao.principal:hover { background: #0a52ff; }
+    .link:hover::after, .pilula:hover::after, .linha-tel:hover::after, .ver-video:hover::after { opacity: .06; }
   }
 
-  /* Seções */
-  .secao { margin-top: 44px; }
+  /* ---------- Seções em placa: história e loja ---------- */
+  .secao { margin-top: 20px; padding: 22px 20px 20px; }
   .secao h2 {
-    margin: 0 0 12px;
-    font-size: 20px;
-    font-weight: 600;
+    margin-bottom: 14px;
+    font-size: 17px;
+    font-weight: 500;
     line-height: 1.3;
-  }
-  .cartao {
-    border-radius: 24px;
-    background: var(--tom-1);
-    box-shadow: var(--sombra);
+    letter-spacing: -.01em;
   }
 
-  /* Nossa história */
-  .historia { padding: 20px 20px 8px; }
   .historia p {
+    max-width: 62ch;
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--texto-2);
     text-wrap: pretty;
   }
   .historia p + p { margin-top: 12px; }
   .ver-video {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    margin-top: 8px;
-    color: var(--azul-claro);
-    font-weight: 500;
+    gap: 12px;
+    min-height: 52px;
+    margin: 12px -10px -8px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 600;
     touch-action: manipulation;
-    transition: transform 150ms var(--mola), opacity 150ms ease;
+    transition: transform 160ms var(--mola);
   }
-  .ver-video:active { transform: scale(.98); opacity: .8; }
-  .ver-video .play {
-    display: grid; place-items: center;
+  .ver-video:active { transform: scale(.98); }
+  .ver-video:active::after { opacity: .08; }
+  .play {
+    display: grid;
+    place-items: center;
     flex: none;
-    width: 24px; height: 24px;
+    width: 32px; height: 32px;
     border-radius: 50%;
-    background: rgba(61, 123, 255, .16);
+    background: var(--azul);
   }
-  .ver-video .play svg { width: 10px; height: 10px; margin-left: 2px; }
-  @media (hover: hover) { .ver-video:hover { opacity: .85; } }
+  .play svg { width: 11px; height: 11px; margin-left: 2px; color: #fff; }
 
-  /* A loja */
-  .loja { padding: 8px; }
-  .linha {
+  .loja .linha {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 2px 0 12px;
+  }
+  .loja .icone { width: 20px; height: 20px; margin-top: 1px; color: var(--texto-2); }
+  address { font-style: normal; }
+  .linha-1 { display: block; color: var(--texto); font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .linha-2 { display: block; color: var(--texto-2); font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .linha-tel {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
-    min-height: 56px;
-    padding: 10px 6px 10px 12px;
-  }
-  .linha > .icone { flex: none; width: 20px; height: 20px; color: var(--texto-3); align-self: flex-start; margin-top: 1px; }
-  .linha.centro > .icone { align-self: center; margin-top: 0; }
-  .linha .conteudo { flex: 1; min-width: 0; }
-  .linha .principal-linha { display: block; color: var(--texto); font-size: 15px; font-weight: 500; line-height: 1.4; }
-  .linha .secundaria { display: block; color: var(--texto-2); font-size: 14px; line-height: 1.4; }
-  a.linha {
-    border-radius: 16px;
+    min-height: 48px;
+    margin: 0 -10px;
+    padding: 0 10px;
+    border-radius: 14px;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     touch-action: manipulation;
-    transition: transform 150ms var(--mola), background-color 150ms ease;
+    transition: transform 160ms var(--mola);
   }
-  a.linha:active { transform: scale(.98); background: var(--tom-1); }
-  @media (hover: hover) { a.linha:hover { background: var(--tom-1); } }
-  address { font-style: normal; }
-  .tel { color: var(--azul-claro); font-size: 15px; font-weight: 500; }
+  .linha-tel .icone { margin-top: 0; }
+  .linha-tel:active { transform: scale(.98); }
+  .linha-tel:active::after { opacity: .08; }
 
-  .acoes { display: flex; gap: 8px; padding: 2px 0 0; }
-  .acoes .pilula { flex: 1 1 0; min-width: 0; justify-content: center; }
-
+  .acoes { display: flex; gap: 8px; margin-top: 10px; }
   .pilula {
-    flex: none;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 8px;
     min-height: 44px;
     padding: 0 14px;
     border: 0;
     border-radius: 12px;
-    background: var(--tom-2);
+    background: rgba(255, 255, 255, .10);
     color: var(--texto);
-    font: 500 14px/1 var(--corpo);
+    font: 600 14px/1 var(--corpo);
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
-    transition: transform 150ms var(--mola), background-color 150ms ease, color 150ms ease;
+    transition: transform 160ms var(--mola), color 160ms ease;
   }
-  .pilula svg { flex: none; width: 16px; height: 16px; color: var(--azul-claro); }
-  .pilula:active { transform: scale(.96); background: var(--tom-3); }
-  .pilula.ok, .pilula.ok svg { color: var(--verde); }
-  .pilula[hidden] { display: none; }
-  @media (hover: hover) { .pilula:hover { background: var(--tom-3); } }
+  .pilula svg { flex: none; width: 17px; height: 17px; }
+  .pilula:active { transform: scale(.96); }
+  .pilula:active::after { opacity: .08; }
+  .pilula.ok { color: var(--verde); }
 
   .mapa {
     position: relative;
     height: 180px;
-    margin-top: 8px;
-    border-radius: 16px;
+    margin-top: 12px;
+    border-radius: 14px;
     overflow: hidden;
     isolation: isolate;
-    background: #161d24;
+    background: #161b2c;
   }
   .mapa iframe {
     position: absolute;
@@ -322,20 +392,18 @@
     filter: invert(.92) hue-rotate(180deg) saturate(.6);
   }
 
-  /* Rodapé */
+  /* ---------- Rodapé legal (a Meta lê estes dados) ---------- */
   .rodape {
-    margin-top: 56px;
-    text-align: center;
+    margin-top: 40px;
+    padding: 0 4px;
     font-size: 13px;
+    font-weight: 500;
     line-height: 1.6;
-    color: var(--texto-3);
+    color: rgba(255, 255, 255, .7);
+    text-shadow: 0 1px 12px rgba(10, 14, 30, .6);
   }
-  .rodape img { width: auto; height: 20px; margin: 0 auto 14px; opacity: .4; }
-  .rodape .inteiro { white-space: nowrap; }
-  @media (max-width: 459px) {
-    .rodape .inteiro { display: block; }
-    .rodape .ponto { display: none; }
-  }
+  .rodape p + p { margin-top: 10px; }
+  .rodape span { display: block; }
 
   .sr-only {
     position: absolute;
@@ -347,21 +415,69 @@
     border: 0;
   }
 
-  /* Foco: o único contorno da página */
   a:focus-visible, button:focus-visible, iframe:focus-visible {
     outline: 2px solid var(--azul-claro);
     outline-offset: 3px;
   }
 
-  @media (min-width: 768px) {
-    .coluna { padding-top: 88px; padding-bottom: 48px; }
-    .secao { margin-top: 52px; }
-    .rodape { margin-top: 72px; }
+  /* ---------- Computador: identidade fixa à esquerda, pilha rola à direita ---------- */
+  @media (min-width: 900px) {
+    .pagina {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 440px;
+      column-gap: clamp(48px, 7vw, 128px);
+      max-width: 1480px;
+      padding: 0 clamp(40px, 6vw, 104px);
+    }
+    .identidade {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      justify-content: flex-end;
+      height: 100vh;
+      height: 100svh;
+      min-height: 0;
+      padding: 48px 0 clamp(56px, 11vh, 112px);
+    }
+    .bandeira { width: 40px; margin-bottom: 28px; }
+    .nome { font-size: clamp(72px, 7.6vw, 128px); letter-spacing: -.03em; }
+    .frase { margin-top: 20px; font-size: 26px; }
+    .local { margin-top: 6px; font-size: 17px; }
+    .horizonte { width: 176px; margin-top: 30px; }
+    .pilha { padding: clamp(56px, 13vh, 132px) 0 56px; }
+    .rodape { margin-top: 48px; }
+    .veu-topo {
+      background:
+        linear-gradient(90deg, rgba(10, 14, 30, .8) 0%, rgba(10, 14, 30, .55) 30%, rgba(10, 14, 30, 0) 60%),
+        linear-gradient(0deg, rgba(10, 14, 30, .6) 0%, rgba(10, 14, 30, 0) 50%);
+    }
+    .veu-base { background: linear-gradient(270deg, rgba(10, 14, 30, .35) 0%, rgba(10, 14, 30, 0) 40%); }
+    .marca {
+      background:
+        radial-gradient(46% 52% at 104% -8%, rgba(255, 255, 255, .62) 0%, rgba(196, 202, 222, .28) 32%, rgba(120, 128, 160, .10) 58%, rgba(0, 0, 0, 0) 80%),
+        radial-gradient(80% 70% at 30% 112%, #3851FF 0%, rgba(46, 72, 235, .78) 30%, rgba(30, 46, 150, .35) 58%, rgba(10, 14, 30, 0) 84%),
+        linear-gradient(180deg, #141519 0%, #10131D 42%, #111842 100%);
+    }
   }
 
+  /* ---------- Abertura: um momento só ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .abrir .fundo-camada { animation: assentar 880ms var(--saida) both; }
+    .abrir .identidade-corpo > * { animation: surgir 460ms var(--saida) both; }
+    .abrir .identidade-corpo > :nth-child(2) { animation-delay: 30ms; }
+    .abrir .identidade-corpo > :nth-child(3) { animation-delay: 60ms; }
+    .abrir .identidade-corpo > :nth-child(4) { animation-delay: 90ms; }
+    .abrir .identidade-corpo > .horizonte { animation: desenhar 520ms var(--saida) 180ms both; }
+    .abrir .sobe { animation: subir 380ms var(--saida) both; animation-delay: calc(220ms + var(--i, 0) * 40ms); }
+  }
+  @keyframes assentar { from { transform: scale(1.05); } to { transform: none; } }
+  @keyframes surgir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes desenhar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-    .botao:active, .pilula:active, .ver-video:active, a.linha:active { transform: none; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .link:active, .pilula:active, .ver-video:active, .linha-tel:active { transform: none; }
   }
 </style>
 </head>
@@ -394,153 +510,442 @@
     <symbol id="i-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 3.5h2.6l1.6 4.1-2.1 1.3a10.5 10.5 0 0 0 7 7l1.3-2.1 4.1 1.6V18a2.5 2.5 0 0 1-2.6 2.5A15.5 15.5 0 0 1 3.5 6.1 2.5 2.5 0 0 1 6 3.5z"/>
     </symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.2 8h13.6l-1 12.5H6.2z"/>
+      <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>
+    </symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 12.2V4.8a1.3 1.3 0 0 1 1.3-1.3h7.4l8.2 8.2a1.6 1.6 0 0 1 0 2.3l-6.5 6.5a1.6 1.6 0 0 1-2.3 0z"/>
+      <circle cx="8.2" cy="8.2" r="1.4"/>
+    </symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13.8 3.5v11.6a3.9 3.9 0 1 1-3.9-3.9"/>
+      <path d="M13.8 3.5c.5 2.7 2.4 4.5 5.2 4.7"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/>
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
+    </symbol>
     <symbol id="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
       <rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/>
       <path d="M15 5.5V5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2H6"/>
     </symbol>
-    <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 5.5 15.5 12 9 18.5"/>
+    <symbol id="i-play" viewBox="0 0 12 12">
+      <path d="M2.5 1.2v9.6L10.6 6z" fill="currentColor"/>
     </symbol>
   </defs>
 </svg>
 
-<main class="coluna">
+<div class="fundo" aria-hidden="true">
+  <div class="fundo-camada">
+    <div class="marca"></div>
+    <img class="previa" id="fundo-previa" alt="" hidden>
+    <img class="foto" id="fundo-foto" alt="" decoding="async" fetchpriority="high" hidden>
+  </div>
+  <div class="veu">
+    <div class="veu-geral"></div>
+    <div class="veu-topo"></div>
+    <div class="veu-base"></div>
+    <div class="veu-rolagem" id="veu-rolagem"></div>
+  </div>
+</div>
 
-  <header class="topo">
-    <img class="avatar" src="assets/avatar-400.png" width="96" height="96" alt="">
-    <h1 class="nome">Pesim<sup aria-hidden="true">®</sup></h1>
-    <p class="lema">Celular no litoral</p>
-    <p class="local">Penha · Santa Catarina · desde 2022</p>
-    <div class="horizonte" aria-hidden="true"></div>
+<div class="pagina">
+
+  <header class="identidade">
+    <div class="identidade-corpo">
+      <img class="bandeira" src="assets/bandeira-branca.png" width="279" height="295" alt="">
+      <h1 class="nome" id="nome">Pesim</h1>
+      <p class="frase" id="frase">Celular no litoral</p>
+      <p class="local" id="local">Penha, Santa Catarina</p>
+      <div class="horizonte" aria-hidden="true"></div>
+    </div>
   </header>
 
-  <nav aria-label="Links da Pesim">
-    <ul class="links">
-      <li>
-        <a class="botao principal" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener">
-          <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-          <span class="rotulo">Falar no WhatsApp</span>
-          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
-        </a>
-      </li>
-      <li>
-        <a class="botao" href="https://www.instagram.com/pesim.sc/" target="_blank" rel="noopener">
-          <svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>
-          <span class="rotulo"><span>Instagram <span class="apagado">@pesim.sc</span></span></span>
-          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
-        </a>
-      </li>
-      <li>
-        <a class="botao" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000" target="_blank" rel="noopener">
-          <svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>
-          <span class="rotulo">Como chegar</span>
-          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
-        </a>
-      </li>
-      <li>
-        <a class="botao" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone." target="_blank" rel="noopener">
-          <svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg>
-          <span class="rotulo">Assistência técnica <small>Tela, bateria e reparos de iPhone</small><span class="sr-only"> (abre o WhatsApp)</span></span>
-          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
-        </a>
-      </li>
-      <li>
-        <a class="botao" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca." target="_blank" rel="noopener">
-          <svg class="icone" aria-hidden="true"><use href="#i-troca"/></svg>
-          <span class="rotulo">Vender ou trocar meu iPhone <small>Avaliamos o seu usado</small><span class="sr-only"> (abre o WhatsApp)</span></span>
-          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
-        </a>
-      </li>
-      <li>
-        <a class="botao" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
-          <svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg>
-          <span class="rotulo">YouTube</span>
-          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
-        </a>
-      </li>
-    </ul>
-  </nav>
+  <main class="pilha">
+    <nav aria-label="Links da Pesim">
+      <!-- Conteúdo padrão (o mesmo de conteudo-padrao.json). O script redesenha a partir do NEXO. -->
+      <ul class="links" id="links">
+        <li class="sobe" style="--i:0"><a class="placa link destaque" data-l="whatsapp" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="texto"><span class="titulo">Falar no WhatsApp</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
+        <li class="sobe" style="--i:1"><a class="placa link" data-l="instagram" href="https://www.instagram.com/pesim.sc/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg><span class="texto"><span class="titulo">Instagram</span><span class="sub">@pesim.sc</span></span></a></li>
+        <li class="sobe" style="--i:2"><a class="placa link" data-l="rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg><span class="texto"><span class="titulo">Como chegar</span><span class="sub">Rod. Paulo Stuart Wright, 239, Penha</span></span></a></li>
+        <li class="sobe" style="--i:3"><a class="placa link" data-l="assistencia" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg><span class="texto"><span class="titulo">Assistência técnica</span><span class="sub">Tela, bateria e reparos de iPhone</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
+        <li class="sobe" style="--i:4"><a class="placa link" data-l="troca" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-troca"/></svg><span class="texto"><span class="titulo">Vender ou trocar meu iPhone</span><span class="sub">Avaliamos o seu usado</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
+        <li class="sobe" style="--i:5"><a class="placa link" data-l="youtube" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg><span class="texto"><span class="titulo">YouTube</span><span class="sub">Como comecei a Pesim aos 16 anos</span></span></a></li>
+        <li class="sobe" style="--i:6"><a class="placa link" data-l="time" href="https://www.instagram.com/timemobilidade" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg><span class="texto"><span class="titulo">Time Mobilidade</span><span class="sub">Scooters e bikes elétricas</span></span></a></li>
+      </ul>
+    </nav>
 
-  <section class="secao" aria-labelledby="t-historia">
-    <h2 id="t-historia">Nossa história</h2>
-    <div class="cartao historia">
-      <p>A Pesim nasceu em Penha, no litoral norte de Santa Catarina, pelas mãos do Pedro Souza, que começou a empreender aos 16 anos vendendo celulares. Em 2022 virou loja de verdade: a Pesim Imports.</p>
-      <p>Hoje somos referência em iPhone na região: aparelhos novos e seminovos revisados, assistência técnica especializada, acessórios e garantia própria, com atendimento próximo e sem letra miúda.</p>
-      <p>Mais de 19 mil pessoas acompanham a Pesim no Instagram. Se você está em Penha, Piçarras, Navegantes, Itajaí ou Balneário Camboriú, vem tomar um café com a gente.</p>
-      <a class="ver-video" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z" fill="currentColor"/></svg></span>
-        Como comecei a Pesim aos 16 anos
+    <section class="placa secao historia sobe" style="--i:7" id="historia" aria-labelledby="t-historia">
+      <h2 id="t-historia">Nossa história</h2>
+      <div id="historia-texto">
+        <p>A Pesim nasceu em Penha, no litoral norte de Santa Catarina, pelas mãos do Pedro Souza, que começou a empreender aos 16 anos vendendo celulares. Em 2022 virou loja de verdade: a Pesim Imports.</p>
+        <p>Hoje somos referência em iPhone na região: aparelhos novos e seminovos revisados, assistência técnica especializada, acessórios e garantia própria, com atendimento próximo e sem letra miúda.</p>
+        <p>Mais de 19 mil pessoas acompanham a Pesim no Instagram. Se você está em Penha, Piçarras, Navegantes, Itajaí ou Balneário Camboriú, vem tomar um café com a gente.</p>
+      </div>
+      <a class="ver-video" id="video" data-l="fixo-video" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
+        <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+        <span id="video-titulo">Como comecei a Pesim aos 16 anos</span>
       </a>
-    </div>
-  </section>
+    </section>
 
-  <section class="secao" aria-labelledby="t-loja">
-    <h2 id="t-loja">A loja</h2>
-    <div class="cartao loja">
-
+    <section class="placa secao loja sobe" style="--i:7" id="loja" aria-labelledby="t-loja">
+      <h2 id="t-loja">A loja</h2>
       <div class="linha">
         <svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>
-        <address class="conteudo">
-          <span class="principal-linha">Rod. Paulo Stuart Wright, 239</span>
-          <span class="secundaria">Centro · Penha, SC · 88385-000</span>
+        <address>
+          <span class="linha-1">Rod. Paulo Stuart Wright, 239</span>
+          <span class="linha-2">Centro, Penha, SC, 88385-000</span>
         </address>
       </div>
-
-      <a class="linha centro" href="tel:+5547991130102" aria-label="Ligar para (47) 99113-0102">
+      <a class="linha-tel" data-l="fixo-telefone" href="tel:+5547991130102" aria-label="Ligar para (47) 99113-0102">
         <svg class="icone" aria-hidden="true"><use href="#i-telefone"/></svg>
-        <span class="conteudo tel">(47) 99113-0102</span>
+        <span>(47) 99113-0102</span>
       </a>
-
       <div class="acoes">
-        <button class="pilula" id="copiar" type="button" hidden>
+        <button class="pilula" id="copiar" data-l="fixo-copiar-endereco" type="button" hidden>
           <svg aria-hidden="true"><use href="#i-copiar"/></svg><span class="pilula-texto">Copiar endereço</span>
         </button>
-        <a class="pilula" href="https://wa.me/5547991130102?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+        <a class="pilula" data-l="fixo-whatsapp-loja" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
           <svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span>
         </a>
       </div>
       <p class="sr-only" role="status" id="copiar-status"></p>
-
       <div class="mapa">
-        <iframe title="Mapa da loja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        <iframe id="mapa" title="Mapa da loja na Rod. Paulo Stuart Wright, 239, em Penha" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://www.google.com/maps?q=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Penha%20-%20SC&amp;output=embed"></iframe>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="secao" aria-labelledby="t-mais">
-    <h2 id="t-mais">Mais</h2>
-    <a class="botao menor" href="https://www.instagram.com/timemobilidade" target="_blank" rel="noopener">
-      <svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>
-      <span class="rotulo">Time Mobilidade <small>Scooters e bikes elétricas</small></span>
-      <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
-    </a>
-  </section>
+    <footer class="rodape sobe" style="--i:7">
+      <p><span>Pesim Imports Comercio Ltda</span><span>CNPJ 48.050.713/0001-96</span></p>
+      <p><span>Rodovia Paulo Stuart Wright, 239, Sala 201,</span><span>Centro, Penha/SC, CEP 88385-000</span><span>(47) 99113-0102</span></p>
+    </footer>
+  </main>
+</div>
 
-  <footer class="rodape">
-    <img src="assets/bandeira-branca.png" width="19" height="20" alt="">
-    <p><span class="inteiro">Pesim Imports Comercio Ltda</span><span class="ponto"> · </span><span class="inteiro">CNPJ 48.050.713/0001-96</span></p>
-    <p><span class="inteiro">Rodovia Paulo Stuart Wright, 239, Sala 201,</span> <span class="inteiro">Centro, Penha/SC, CEP 88385-000</span><span class="ponto"> · </span><span class="inteiro">(47) 99113-0102</span></p>
-  </footer>
-
-</main>
+<script type="application/json" id="conteudo-padrao">
+{
+  "versao": 0,
+  "nome": "Pesim",
+  "frase": "Celular no litoral",
+  "local": "Penha, Santa Catarina",
+  "fundo": { "foto": null, "previa": null, "escurecer": 35, "foco": "centro" },
+  "links": [
+    { "id": "whatsapp", "titulo": "Falar no WhatsApp", "subtitulo": "", "icone": "whatsapp", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20um%20atendimento.", "destaque": true },
+    { "id": "instagram", "titulo": "Instagram", "subtitulo": "@pesim.sc", "icone": "instagram", "url": "https://www.instagram.com/pesim.sc/", "destaque": false },
+    { "id": "rota", "titulo": "Como chegar", "subtitulo": "Rod. Paulo Stuart Wright, 239, Penha", "icone": "pino", "url": "https://www.google.com/maps/dir/?api=1&destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000", "destaque": false },
+    { "id": "assistencia", "titulo": "Assistência técnica", "subtitulo": "Tela, bateria e reparos de iPhone", "icone": "chave", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone.", "destaque": false },
+    { "id": "troca", "titulo": "Vender ou trocar meu iPhone", "subtitulo": "Avaliamos o seu usado", "icone": "troca", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca.", "destaque": false },
+    { "id": "youtube", "titulo": "YouTube", "subtitulo": "Como comecei a Pesim aos 16 anos", "icone": "youtube", "url": "https://youtu.be/DRdm_w9K2hU", "destaque": false },
+    { "id": "time", "titulo": "Time Mobilidade", "subtitulo": "Scooters e bikes elétricas", "icone": "instagram", "url": "https://www.instagram.com/timemobilidade", "destaque": false }
+  ],
+  "historia": {
+    "mostrar": true,
+    "texto": "A Pesim nasceu em Penha, no litoral norte de Santa Catarina, pelas mãos do Pedro Souza, que começou a empreender aos 16 anos vendendo celulares. Em 2022 virou loja de verdade: a Pesim Imports.\n\nHoje somos referência em iPhone na região: aparelhos novos e seminovos revisados, assistência técnica especializada, acessórios e garantia própria, com atendimento próximo e sem letra miúda.\n\nMais de 19 mil pessoas acompanham a Pesim no Instagram. Se você está em Penha, Piçarras, Navegantes, Itajaí ou Balneário Camboriú, vem tomar um café com a gente.",
+    "videoTitulo": "Como comecei a Pesim aos 16 anos",
+    "videoUrl": "https://youtu.be/DRdm_w9K2hU"
+  },
+  "loja": { "mostrar": true }
+}
+</script>
 
 <script>
+(function () {
+  'use strict';
+
   // iPhone: sem um touchstart registrado o Safari não aplica o :active (o "afundar" do toque)
   document.addEventListener('touchstart', function () {}, { passive: true });
 
+  var html = document.documentElement;
+  var API = 'https://nexo-erp-production.up.railway.app';
+  var ORIGEM_NEXO = 'https://nexo-erp-production.up.railway.app';
+  var CHAVE_CONTEUDO = 'pesim-links:conteudo';
+  var CHAVE_VISITANTE = 'pesim-links:visitante';
+  var ICONES = ['whatsapp', 'instagram', 'pino', 'chave', 'troca', 'youtube', 'telefone', 'sacola', 'etiqueta', 'estrela', 'tiktok', 'link'];
+  var FOCO = { topo: '50% 0%', centro: '50% 50%', base: '50% 100%' };
+  var NS = 'http://www.w3.org/2000/svg';
+
+  var params = new URLSearchParams(location.search);
+  var emLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var previa = params.get('previa') === '1';
+  var emQuadro = window.parent !== window;
+
+  // ?api= só vale com a página aberta no próprio Mac (senão alguém mostraria outro conteúdo com o link da Pesim)
+  if (emLocal && params.get('api')) {
+    try {
+      var alvo = new URL(params.get('api'));
+      if (alvo.protocol === 'http:' || alvo.protocol === 'https:') API = (alvo.origin + alvo.pathname).replace(/\/+$/, '');
+    } catch (e) {}
+  }
+
+  function ler(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+  function gravar(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) {} }
+
+  // ---------- Conferência do conteúdo (vem do dono, mas a página não confia às cegas) ----------
+  function texto(v, max) { return typeof v === 'string' ? v.trim().slice(0, max) : ''; }
+  function urlSegura(v, aceitos) {
+    if (typeof v !== 'string' || !v) return null;
+    try { var u = new URL(v); return aceitos.indexOf(u.protocol) >= 0 ? u.href : null; } catch (e) { return null; }
+  }
+  function limpar(d) {
+    if (!d || typeof d !== 'object' || !Array.isArray(d.links)) return null;
+    var links = [], vistos = {}, temDestaque = false;
+    d.links.forEach(function (l) {
+      if (!l || typeof l !== 'object' || links.length >= 12) return;
+      var id = typeof l.id === 'string' && /^[a-z0-9-]{1,16}$/.test(l.id) ? l.id : null;
+      var url = urlSegura(l.url, ['https:', 'http:', 'tel:', 'mailto:']);
+      var titulo = texto(l.titulo, 40);
+      if (!id || vistos[id] || !url || !titulo) return;
+      vistos[id] = true;
+      var destaque = l.destaque === true && !temDestaque;
+      if (destaque) temDestaque = true;
+      links.push({
+        id: id, titulo: titulo, subtitulo: texto(l.subtitulo, 60),
+        icone: ICONES.indexOf(l.icone) >= 0 ? l.icone : 'link',
+        url: url, destaque: destaque
+      });
+    });
+    var f = d.fundo && typeof d.fundo === 'object' ? d.fundo : {};
+    var h = d.historia && typeof d.historia === 'object' ? d.historia : {};
+    var escurecer = Number(f.escurecer);
+    return {
+      versao: typeof d.versao === 'number' ? d.versao : 0,
+      nome: texto(d.nome, 40) || 'Pesim',
+      frase: texto(d.frase, 60),
+      local: texto(d.local, 60),
+      fundo: {
+        foto: urlSegura(f.foto, ['https:', 'http:']),
+        previa: typeof f.previa === 'string' && f.previa.length <= 4096 && /^data:image\/(jpeg|png|webp);base64,[a-z0-9+\/=]+$/i.test(f.previa) ? f.previa : null,
+        escurecer: isFinite(escurecer) ? Math.min(70, Math.max(0, escurecer)) : 35,
+        foco: FOCO[f.foco] ? f.foco : 'centro'
+      },
+      links: links,
+      historia: {
+        mostrar: h.mostrar !== false,
+        texto: texto(h.texto, 1200),
+        videoTitulo: texto(h.videoTitulo, 60),
+        videoUrl: urlSegura(h.videoUrl, ['https:', 'http:'])
+      },
+      loja: { mostrar: !(d.loja && d.loja.mostrar === false) }
+    };
+  }
+
+  // ---------- Desenho ----------
+  function el(tag, classe, conteudo) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (conteudo != null) e.textContent = conteudo;
+    return e;
+  }
+  function icone(nome) {
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'icone');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '#i-' + nome);
+    svg.appendChild(use);
+    return svg;
+  }
+  function apontar(a, url) {
+    a.href = url;
+    if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  }
+  function ehWhatsApp(url) { return /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(url); }
+
+  function desenharLinks(links) {
+    var ul = document.getElementById('links');
+    var novos = document.createDocumentFragment();
+    links.forEach(function (l, i) {
+      var li = el('li', 'sobe');
+      li.style.setProperty('--i', Math.min(i, 7));
+      var a = el('a', 'placa link' + (l.destaque ? ' destaque' : ''));
+      a.setAttribute('data-l', l.id);
+      apontar(a, l.url);
+      var t = el('span', 'texto');
+      t.appendChild(el('span', 'titulo', l.titulo));
+      if (l.subtitulo) t.appendChild(el('span', 'sub', l.subtitulo));
+      if (ehWhatsApp(l.url)) t.appendChild(el('span', 'sr-only', ' (abre o WhatsApp)'));
+      a.appendChild(icone(l.icone));
+      a.appendChild(t);
+      li.appendChild(a);
+      novos.appendChild(li);
+    });
+    ul.textContent = '';
+    ul.appendChild(novos);
+  }
+
+  function desenharHistoria(h) {
+    var secao = document.getElementById('historia');
+    secao.hidden = !h.mostrar || !h.texto;
+    var caixa = document.getElementById('historia-texto');
+    caixa.textContent = '';
+    h.texto.split(/\n\s*\n/).forEach(function (par) {
+      if (par.trim()) caixa.appendChild(el('p', null, par.trim()));
+    });
+    var video = document.getElementById('video');
+    video.hidden = !h.videoUrl;
+    if (h.videoUrl) {
+      apontar(video, h.videoUrl);
+      document.getElementById('video-titulo').textContent = h.videoTitulo || 'Assistir ao vídeo';
+    }
+  }
+
+  // ---------- Fundo ----------
+  var foto = document.getElementById('fundo-foto');
+  var miniatura = document.getElementById('fundo-previa');
+  var fotoAtual;
+
+  // Mede a claridade pela miniatura (data URL, sem depender de outro servidor) para
+  // reforçar o vidro e o véu quando a foto é clara: o texto continua legível em qualquer foto.
+  function medirClaridade(src) {
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var c = document.createElement('canvas');
+        c.width = 8; c.height = 8;
+        var ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 8, 8);
+        var px = ctx.getImageData(0, 0, 8, 8).data, soma = 0, topo = 0;
+        for (var i = 0; i < 64; i++) {
+          var lum = (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255;
+          soma += lum;
+          if (i < 24) topo += lum;
+        }
+        claridade(soma / 64, topo / 24);
+      } catch (e) {}
+    };
+    img.src = src;
+  }
+  function claridade(geral, topo) {
+    var g = Math.min(1, Math.max(0, (geral - 0.3) / 0.45));
+    var t = Math.min(1, Math.max(0, (topo - 0.25) / 0.45));
+    html.style.setProperty('--vidro', (0.46 + 0.2 * g).toFixed(3));
+    html.style.setProperty('--veu-topo', (0.45 + 0.55 * t).toFixed(3));
+  }
+
+  function aplicarFundo(f) {
+    html.style.setProperty('--escurecer', (f.escurecer / 100).toFixed(2));
+    foto.style.objectPosition = miniatura.style.objectPosition = FOCO[f.foco];
+    if (f.foto === fotoAtual) return;
+    fotoAtual = f.foto;
+    foto.classList.remove('carregada');
+    if (!f.foto) {
+      html.classList.remove('com-foto');
+      html.style.removeProperty('--vidro');
+      html.style.removeProperty('--veu-topo');
+      foto.hidden = miniatura.hidden = true;
+      foto.removeAttribute('src');
+      return;
+    }
+    html.classList.add('com-foto');
+    if (f.previa) { miniatura.src = f.previa; miniatura.hidden = false; medirClaridade(f.previa); }
+    else { miniatura.hidden = true; claridade(0.6, 0.6); } // sem miniatura: trata como foto clara, por segurança
+    var pedida = f.foto;
+    foto.onload = function () { if (fotoAtual === pedida) foto.classList.add('carregada'); };
+    foto.onerror = function () {
+      // Foto não abriu: volta ao fundo da marca
+      if (fotoAtual === pedida) { html.classList.remove('com-foto'); foto.hidden = miniatura.hidden = true; }
+    };
+    foto.hidden = false;
+    foto.src = pedida;
+  }
+
+  var aplicado = null;
+  function aplicar(c) {
+    var marca = JSON.stringify(c);
+    if (marca === aplicado) return;
+    aplicado = marca;
+    document.getElementById('nome').textContent = c.nome;
+    var frase = document.getElementById('frase'), local = document.getElementById('local');
+    frase.textContent = c.frase; frase.hidden = !c.frase;
+    local.textContent = c.local; local.hidden = !c.local;
+    desenharLinks(c.links);
+    desenharHistoria(c.historia);
+    document.getElementById('loja').hidden = !c.loja.mostrar;
+    aplicarFundo(c.fundo);
+  }
+
+  function mostrar(animar) {
+    // Só anima na primeira vez; se a rede de segurança já mostrou, não repete
+    if (animar && !html.classList.contains('pronta')) {
+      html.classList.add('abrir');
+      setTimeout(function () { html.classList.remove('abrir'); }, 1100);
+    }
+    html.classList.add('pronta');
+  }
+
+  // ---------- Véu que escurece ao rolar (só opacidade, um quadro por vez) ----------
+  var veuRolagem = document.getElementById('veu-rolagem');
+  var quadroPedido = false;
+  function atualizarVeu() {
+    quadroPedido = false;
+    var p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.7)));
+    veuRolagem.style.opacity = p.toFixed(3);
+  }
+  window.addEventListener('scroll', function () {
+    if (!quadroPedido) { quadroPedido = true; requestAnimationFrame(atualizarVeu); }
+  }, { passive: true });
+
+  // ---------- Avisos de visita e clique (nunca seguram a navegação; falha é silenciosa) ----------
+  function aleatorio() {
+    var b = new Uint8Array(8);
+    try { crypto.getRandomValues(b); } catch (e) { for (var i = 0; i < 8; i++) b[i] = Math.random() * 256 | 0; }
+    return Array.prototype.map.call(b, function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+  }
+  var visitante = ler(CHAVE_VISITANTE);
+  if (!/^[0-9a-f]{16}$/.test(visitante || '')) { visitante = aleatorio(); gravar(CHAVE_VISITANTE, visitante); }
+  var veioDe = '';
+  try { if (document.referrer) veioDe = new URL(document.referrer).hostname; } catch (e) {}
+  var utm = (params.get('utm_source') || '').slice(0, 60);
+
+  function avisar(tipo, link) {
+    if (previa) return;
+    var corpo = { t: tipo };
+    if (link) corpo.l = link;
+    corpo.v = visitante; corpo.r = veioDe; corpo.u = utm;
+    var dados = JSON.stringify(corpo), url = API + '/api/pagina-links/evento';
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, dados)) return; } catch (e) {}
+    try {
+      fetch(url, { method: 'POST', body: dados, mode: 'no-cors', keepalive: true, credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+    } catch (e) {}
+  }
+  function aoClicar(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var alvo = e.target.closest && e.target.closest('[data-l]');
+    if (alvo) avisar('c', alvo.getAttribute('data-l'));
+  }
+  document.addEventListener('click', aoClicar);
+  document.addEventListener('auxclick', aoClicar);
+
+  // O mapa é um quadro do Google: o toque nele não chega aqui, mas a janela perde o foco para ele
+  var mapaContado = false;
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      if (!mapaContado && document.activeElement === document.getElementById('mapa')) {
+        mapaContado = true;
+        avisar('c', 'fixo-mapa');
+      }
+    }, 0);
+  });
+
+  // ---------- Copiar endereço ----------
   (function () {
     var botao = document.getElementById('copiar');
-    if (!botao || !navigator.clipboard || !navigator.clipboard.writeText) return;
-    var texto = botao.querySelector('.pilula-texto');
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var rotulo = botao.querySelector('.pilula-texto');
     var aviso = document.getElementById('copiar-status');
-    var original = texto.textContent;
-    var relogio;
+    var original = rotulo.textContent, relogio;
     function voltar(ms) {
       clearTimeout(relogio);
       relogio = setTimeout(function () {
         botao.classList.remove('ok');
-        texto.textContent = original;
+        rotulo.textContent = original;
         aviso.textContent = '';
       }, ms);
     }
@@ -548,16 +953,60 @@
     botao.addEventListener('click', function () {
       navigator.clipboard.writeText('Rod. Paulo Stuart Wright, 239 - Centro, Penha - SC, 88385-000').then(function () {
         botao.classList.add('ok');
-        texto.innerHTML = 'Copiado <span aria-hidden="true">✓</span>';
+        rotulo.textContent = 'Copiado ✓';
         aviso.textContent = 'Endereço copiado.';
         voltar(2000);
       }, function () {
-        texto.textContent = 'Segure o texto';
+        rotulo.textContent = 'Segure o endereço';
         aviso.textContent = 'Não deu para copiar. Toque e segure o endereço para copiar.';
         voltar(4000);
       });
     });
   })();
+
+  // ---------- Primeira pintura ----------
+  var padrao = limpar(JSON.parse(document.getElementById('conteudo-padrao').textContent));
+
+  if (previa) {
+    // Prévia do editor do NEXO: nada de buscar, guardar ou contar; o conteúdo chega por mensagem
+    aplicar(padrao);
+    mostrar(false);
+    if (emQuadro) {
+      window.addEventListener('message', function (e) {
+        var origemOk = e.origin === ORIGEM_NEXO || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(e.origin);
+        if (e.source !== window.parent || !origemOk) return;
+        var m = e.data;
+        if (!m || m.tipo !== 'pesim-links:previa') return;
+        var c = limpar(m.dados);
+        if (c) aplicar(c);
+      });
+      window.parent.postMessage({ tipo: 'pesim-links:pronta' }, '*');
+    }
+    return;
+  }
+
+  var guardado = null;
+  try { guardado = limpar(JSON.parse(ler(CHAVE_CONTEUDO))); } catch (e) {}
+  aplicar(guardado || padrao);
+  var espera = null;
+  if (guardado) mostrar(true);
+  else espera = setTimeout(function () { mostrar(true); }, 500);
+
+  fetch(API + '/api/pagina-links/dados', { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('dados ' + r.status); return r.json(); })
+    .then(function (d) {
+      var c = limpar(d);
+      if (!c) return;
+      gravar(CHAVE_CONTEUDO, JSON.stringify(c));
+      aplicar(c);
+    })
+    .catch(function () {})
+    .then(function () {
+      if (espera) { clearTimeout(espera); espera = null; mostrar(true); }
+    });
+
+  avisar('v');
+})();
 </script>
 </body>
 </html>
