@@ -187,15 +187,23 @@
   }
   /* Sombra larga e fraca: invisível em foto escura, segura a leitura em foto clara */
   .com-foto .identidade-corpo { text-shadow: 0 1px 20px rgba(10, 14, 30, .5); }
-  .bandeira { width: 30px; height: auto; margin: 0 0 14px -1px; }
+  /* Logotipo como no manual: bandeira à esquerda, nome fino com altura de caixa-alta igual à metade da
+     bandeira, e a linha do horizonte embaixo da composição inteira. Tudo escala por --marca (altura da bandeira). */
+  .identidade-corpo { --marca: 76px; display: flex; flex-direction: column; align-items: flex-start; }
+  .logotipo { display: flex; flex-direction: column; align-items: stretch; }
+  .nome-linha { display: flex; align-items: center; gap: calc(var(--marca) * .19); height: var(--marca); }
+  .bandeira { height: 100%; width: auto; margin: 0; }
+  .com-foto .bandeira { filter: drop-shadow(0 1px 10px rgba(10, 14, 30, .5)); }
   .nome {
-    font-size: clamp(52px, 15vw, 60px);
-    font-weight: 700;
+    font-family: var(--corpo);
+    font-size: calc(var(--marca) * .714);
+    font-weight: 300;
     line-height: 1;
-    letter-spacing: -.02em;
+    letter-spacing: 0;
+    transform: translateY(-.04em); /* centra a caixa-alta na bandeira (a caixa da linha inclui o descendente) */
   }
   .frase {
-    margin-top: 12px;
+    margin-top: 16px;
     color: var(--texto);
     font-size: 20px;
     font-weight: 500;
@@ -208,11 +216,10 @@
     font-weight: 500;
   }
   .horizonte {
-    width: 112px;
     height: 2px;
-    margin-top: 20px;
+    margin-top: calc(var(--marca) * .1);
     border-radius: 2px;
-    background: linear-gradient(90deg, #0046F5 0%, #3D6BFF 55%, #fff 100%);
+    background: linear-gradient(90deg, rgba(10, 14, 30, 0) 0%, #0046F5 42%, #fff 100%);
     transform-origin: left center;
   }
 
@@ -446,11 +453,10 @@
       min-height: 0;
       padding: clamp(56px, 13vh, 132px) 0 56px; /* o mesmo topo da pilha: a bandeira começa na linha do botão azul */
     }
-    .bandeira { width: 40px; margin-bottom: 28px; }
-    .nome { font-size: clamp(72px, 7.6vw, 128px); letter-spacing: -.03em; }
+    .identidade-corpo { --marca: clamp(116px, 10.5vw, 160px); }
+    .horizonte { height: 3px; }
     .frase { margin-top: 20px; font-size: 26px; }
     .local { margin-top: 6px; font-size: 17px; }
-    .horizonte { width: 176px; margin-top: 30px; }
     .pilha { padding: clamp(56px, 13vh, 132px) 0 56px; }
     .rodape { margin-top: 48px; }
     .veu-topo {
@@ -474,7 +480,7 @@
     .abrir .identidade-corpo > :nth-child(2) { animation-delay: 30ms; }
     .abrir .identidade-corpo > :nth-child(3) { animation-delay: 60ms; }
     .abrir .identidade-corpo > :nth-child(4) { animation-delay: 90ms; }
-    .abrir .identidade-corpo > .horizonte { animation: desenhar 520ms var(--saida) 180ms both; }
+    .abrir .horizonte { animation: desenhar 520ms var(--saida) 180ms both; }
     .abrir .sobe { animation: subir 380ms var(--saida) both; animation-delay: calc(120ms + var(--i, 0) * 40ms); }
   }
   @keyframes assentar { from { transform: scale(1.05); } to { transform: none; } }
@@ -564,11 +570,12 @@
 
   <header class="identidade">
     <div class="identidade-corpo">
-      <img class="bandeira" src="assets/bandeira-branca.png" width="279" height="295" alt="">
-      <h1 class="nome" id="nome">Pesim</h1>
+      <div class="logotipo">
+        <div class="nome-linha"><img class="bandeira" src="assets/bandeira-branca.png" width="279" height="295" alt=""><h1 class="nome" id="nome">Pesim</h1></div>
+        <div class="horizonte" aria-hidden="true"></div>
+      </div>
       <p class="frase" id="frase">Celular no litoral</p>
       <p class="local" id="local">Penha, Santa Catarina</p>
-      <div class="horizonte" aria-hidden="true"></div>
     </div>
   </header>
 
@@ -577,11 +584,11 @@
       <!-- Conteúdo padrão (o mesmo de conteudo-padrao.json). O script redesenha a partir do NEXO. -->
       <ul class="links" id="links">
         <li class="sobe" style="--i:0"><a class="placa link destaque" data-l="whatsapp" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="texto"><span class="titulo">Falar no WhatsApp</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
-        <li class="sobe" style="--i:1"><a class="placa link" data-l="instagram" href="https://www.instagram.com/pesim.sc/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg><span class="texto"><span class="titulo">Instagram</span><span class="sub">@pesim.sc</span></span></a></li>
-        <li class="sobe" style="--i:2"><a class="placa link" data-l="rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg><span class="texto"><span class="titulo">Como chegar</span><span class="sub">Rod. Paulo Stuart Wright, 239, Penha</span></span></a></li>
-        <li class="sobe" style="--i:3"><a class="placa link" data-l="assistencia" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg><span class="texto"><span class="titulo">Assistência técnica</span><span class="sub">Tela, bateria e reparos de iPhone</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
-        <li class="sobe" style="--i:4"><a class="placa link" data-l="troca" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-troca"/></svg><span class="texto"><span class="titulo">Vender ou trocar meu iPhone</span><span class="sub">Avaliamos o seu usado</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
-        <li class="sobe" style="--i:5"><a class="placa link" data-l="youtube" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg><span class="texto"><span class="titulo">YouTube</span><span class="sub">Como comecei a Pesim aos 16 anos</span></span></a></li>
+        <li class="sobe" style="--i:1"><a class="placa link" data-l="assistencia" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg><span class="texto"><span class="titulo">Assistência técnica</span><span class="sub">Tela, bateria e reparos de iPhone</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
+        <li class="sobe" style="--i:2"><a class="placa link" data-l="troca" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-troca"/></svg><span class="texto"><span class="titulo">Vender ou trocar meu iPhone</span><span class="sub">Avaliamos o seu usado</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
+        <li class="sobe" style="--i:3"><a class="placa link" data-l="rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg><span class="texto"><span class="titulo">Como chegar</span><span class="sub">Rod. Paulo Stuart Wright, 239, Penha</span></span></a></li>
+        <li class="sobe" style="--i:4"><a class="placa link" data-l="youtube" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg><span class="texto"><span class="titulo">YouTube</span><span class="sub">Como comecei a Pesim aos 16 anos</span></span></a></li>
+        <li class="sobe" style="--i:5"><a class="placa link" data-l="instagram" href="https://www.instagram.com/pesim.sc/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg><span class="texto"><span class="titulo">Instagram</span><span class="sub">@pesim.sc</span></span></a></li>
       </ul>
     </nav>
 
@@ -638,11 +645,11 @@
   "fundo": { "foto": null, "previa": null, "escurecer": 35, "foco": "centro" },
   "links": [
     { "id": "whatsapp", "titulo": "Falar no WhatsApp", "subtitulo": "", "icone": "whatsapp", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20um%20atendimento.", "destaque": true },
-    { "id": "instagram", "titulo": "Instagram", "subtitulo": "@pesim.sc", "icone": "instagram", "url": "https://www.instagram.com/pesim.sc/", "destaque": false },
-    { "id": "rota", "titulo": "Como chegar", "subtitulo": "Rod. Paulo Stuart Wright, 239, Penha", "icone": "pino", "url": "https://www.google.com/maps/dir/?api=1&destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000", "destaque": false },
     { "id": "assistencia", "titulo": "Assistência técnica", "subtitulo": "Tela, bateria e reparos de iPhone", "icone": "chave", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone.", "destaque": false },
     { "id": "troca", "titulo": "Vender ou trocar meu iPhone", "subtitulo": "Avaliamos o seu usado", "icone": "troca", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca.", "destaque": false },
-    { "id": "youtube", "titulo": "YouTube", "subtitulo": "Como comecei a Pesim aos 16 anos", "icone": "youtube", "url": "https://youtu.be/DRdm_w9K2hU", "destaque": false }
+    { "id": "rota", "titulo": "Como chegar", "subtitulo": "Rod. Paulo Stuart Wright, 239, Penha", "icone": "pino", "url": "https://www.google.com/maps/dir/?api=1&destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000", "destaque": false },
+    { "id": "youtube", "titulo": "YouTube", "subtitulo": "Como comecei a Pesim aos 16 anos", "icone": "youtube", "url": "https://youtu.be/DRdm_w9K2hU", "destaque": false },
+    { "id": "instagram", "titulo": "Instagram", "subtitulo": "@pesim.sc", "icone": "instagram", "url": "https://www.instagram.com/pesim.sc/", "destaque": false }
   ],
   "historia": {
     "mostrar": true,
