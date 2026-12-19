@@ -28,9 +28,13 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 
-<link rel="preload" href="assets/fontes/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Só a Urbanist vai antes: a Unbounded é dos títulos de "Nossa história" e "A loja" (escondidas no padrão)
+     e só é baixada se uma delas aparecer -->
 <link rel="preload" href="assets/fontes/urbanist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://nexo-erp-production.up.railway.app" crossorigin>
+<!-- Vídeo da história: a capa vem do YouTube com a página; o player só entra depois que a página aparece -->
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
 
 <script>
   // Com JavaScript, a página espera o conteúdo (no máximo 500 ms) antes de aparecer.
@@ -223,14 +227,14 @@
     transform-origin: left center;
   }
 
-  /* Sem foto não há o que respirar: a pilha sobe para perto da identidade (só no celular) */
+  /* Sem foto não há o que respirar: a pilha sobe para perto do vídeo (só no celular) */
   @media (max-width: 899px) {
-    html:not(.com-foto) .identidade { min-height: 0; padding-bottom: 84px; }
+    html:not(.com-foto) .identidade { min-height: 0; padding-bottom: 24px; }
   }
 
   /* ---------- Pilha de placas de vidro ---------- */
   .pilha { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 20px)); }
-  .links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .links { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
 
   .placa {
     position: relative;
@@ -247,7 +251,7 @@
     .placa { background: rgba(10, 14, 30, .84); }
   }
   /* Sem foto não há o que desfocar: a placa vira um tom claro sobre o fundo da marca */
-  html:not(.com-foto) .placa:not(.destaque) {
+  html:not(.com-foto) .placa:not(.destaque):not(.video) {
     background: rgba(255, 255, 255, .075);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -265,7 +269,7 @@
     transition: transform 160ms var(--mola);
   }
   /* Luz do toque e do mouse: uma camada branca por cima, sem mexer no vidro */
-  .link::after, .pilula::after, .linha-tel::after, .ver-video::after {
+  .link::after, .pilula::after, .linha-tel::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -301,8 +305,157 @@
   .link.destaque .sub { color: rgba(255, 255, 255, .82); }
 
   @media (hover: hover) {
-    .link:hover::after, .pilula:hover::after, .linha-tel:hover::after, .ver-video:hover::after { opacity: .06; }
+    .link:hover::after, .pilula:hover::after, .linha-tel:hover::after { opacity: .06; }
+    .video-capa:hover .play, .video-toque:hover .ouvir { transform: scale(1.04); }
   }
+
+  /* ---------- Cartão do vídeo (logo abaixo do local) ---------- */
+  /* Sem JavaScript: a capa é um link para o YouTube. Com JavaScript: depois que a página aparece, o vídeo
+     toca sem som por cima da capa e um botão transparente cobre o cartão ("Toque para ouvir"). */
+  .video {
+    align-self: stretch;
+    margin-top: 20px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    isolation: isolate; /* Safari: o canto arredondado corta o player também */
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    text-shadow: 0 1px 12px rgba(10, 14, 30, .55);
+  }
+  .video-capa, .video-player, .video-toque {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+  .video-capa { display: block; color: #fff; touch-action: manipulation; }
+  .video-img { width: 100%; height: 100%; object-fit: cover; }
+  /* Degradê no pé, para o título ser lido em qualquer quadro do vídeo */
+  .video-capa::before, .video-toque::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(0deg, rgba(10, 14, 30, .78) 0%, rgba(10, 14, 30, .38) 34%, rgba(10, 14, 30, 0) 62%);
+    pointer-events: none;
+  }
+  .video-info {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+  }
+  .video-titulo {
+    position: relative;
+    min-width: 0;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .video .play { width: 44px; height: 44px; transition: transform 160ms var(--mola); }
+  .video .play svg { width: 14px; height: 14px; margin-left: 3px; }
+  /* Capa genérica (vídeo que não é do YouTube): o fundo da marca no lugar da miniatura */
+  .video.generico .video-capa {
+    background:
+      radial-gradient(120% 90% at 28% 118%, #3B55FF 0%, rgba(30, 46, 150, .45) 52%, rgba(10, 14, 30, 0) 84%),
+      #10131D;
+  }
+
+  /* Player por cima da capa: aparece em fade quando carrega (até lá, a capa segura o lugar) */
+  .video-player { border: 0; opacity: 0; transition: opacity 400ms ease; }
+  .video-player.visivel { opacity: 1; }
+  .video.vivo .video-capa::before, .video.vivo .video-info { opacity: 0; }
+
+  .video-toque {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 14px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ouvir {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px 0 11px;
+    border-radius: 18px;
+    background: rgba(10, 14, 30, .6);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-shadow: none;
+    white-space: nowrap;
+    transition: transform 160ms var(--mola);
+  }
+  .ouvir svg { flex: none; width: 17px; height: 17px; }
+  .video-toque:active .ouvir, .video-capa:active .play { transform: scale(.96); }
+  .video-capa:focus-visible, .video-toque:focus-visible { outline-offset: -3px; }
+
+  /* ---------- Faixa de confiança (fixa no HTML) ---------- */
+  .selos {
+    display: grid;
+    /* 1fr com mínimo do conteúdo: colunas iguais quando cabe; se "Desde 2019" não couber, a primeira cresce */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .selo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* os três números na mesma linha, mesmo com rótulo de duas linhas */
+    min-height: 72px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .selo-num {
+    color: var(--texto);
+    font-size: clamp(18px, 5.9vw, 22px); /* 22 px a partir de 373 px de tela; menor só em tela estreita */
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .selo-rot {
+    margin-top: 3px;
+    color: var(--texto-2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .faixa-nota {
+    margin: 10px 4px 0;
+    color: var(--texto-2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .com-foto .faixa-nota { text-shadow: 0 1px 12px rgba(10, 14, 30, .6); }
+  @media (max-width: 359px) { .selo { padding: 12px 6px; } } /* 320 px: "de garantia" ainda cabe numa linha */
 
   /* ---------- Seções em placa: história e loja ---------- */
   .secao { margin-top: 20px; padding: 22px 20px 20px; }
@@ -322,23 +475,6 @@
     text-wrap: pretty;
   }
   .historia p + p { margin-top: 12px; }
-  .ver-video {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 52px;
-    margin: 12px -10px -8px;
-    padding: 4px 10px;
-    border-radius: 14px;
-    color: var(--texto);
-    font-size: 15px;
-    font-weight: 600;
-    touch-action: manipulation;
-    transition: transform 160ms var(--mola);
-  }
-  .ver-video:active { transform: scale(.98); }
-  .ver-video:active::after { opacity: .08; }
   .play {
     display: grid;
     place-items: center;
@@ -457,6 +593,13 @@
     .horizonte { height: 3px; }
     .frase { margin-top: 20px; font-size: 26px; }
     .local { margin-top: 6px; font-size: 17px; }
+    /* Vídeo até 600 px; em tela baixa ele encolhe para caber inteiro na coluna fixa (nunca abaixo de 320 px) */
+    .video {
+      align-self: flex-start;
+      width: min(100%, 600px, max(320px, calc((100vh - clamp(56px, 13vh, 132px) - var(--marca) * 1.1 - 220px) * 16 / 9)));
+      margin-top: 28px;
+    }
+    .selo-num { font-size: 24px; }
     .pilha { padding: clamp(56px, 13vh, 132px) 0 56px; }
     .rodape { margin-top: 48px; }
     .veu-topo {
@@ -482,6 +625,7 @@
     .abrir .identidade-corpo > :nth-child(4) { animation-delay: 90ms; }
     .abrir .horizonte { animation: desenhar 520ms var(--saida) 180ms both; }
     .abrir .sobe { animation: subir 380ms var(--saida) both; animation-delay: calc(120ms + var(--i, 0) * 40ms); }
+    .abrir .links .sobe { animation-delay: calc(160ms + var(--i, 0) * 40ms); } /* os botões sobem logo depois da faixa */
   }
   @keyframes assentar { from { transform: scale(1.05); } to { transform: none; } }
   @keyframes surgir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -490,7 +634,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .link:active, .pilula:active, .ver-video:active, .linha-tel:active { transform: none; }
+    .link:active, .pilula:active, .linha-tel:active { transform: none; }
+    .video-toque:active .ouvir, .video-capa:active .play { transform: none; }
   }
 </style>
 </head>
@@ -549,6 +694,11 @@
     <symbol id="i-play" viewBox="0 0 12 12">
       <path d="M2.5 1.2v9.6L10.6 6z" fill="currentColor"/>
     </symbol>
+    <symbol id="i-som" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z"/>
+      <path d="M15.6 9.2a4 4 0 0 1 0 5.6"/>
+      <path d="M18.3 6.6a7.8 7.8 0 0 1 0 10.8"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -575,34 +725,48 @@
         <div class="horizonte" aria-hidden="true"></div>
       </div>
       <p class="frase" id="frase">Celular no litoral</p>
-      <p class="local" id="local">Penha, Santa Catarina</p>
+      <p class="local" id="local">📍Penha - SC</p>
+      <!-- Cartão do vídeo (historia.videoUrl). Sem JavaScript a capa abre o YouTube; com JavaScript o script
+           põe o player sem som por cima depois que a página aparece. Aparece mesmo com a história desligada. -->
+      <div class="placa video" id="video">
+        <a class="video-capa" id="video-capa" data-l="fixo-video" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
+          <img class="video-img" id="video-img" src="https://i.ytimg.com/vi/DRdm_w9K2hU/maxresdefault.jpg" alt="" decoding="async" onerror="if(this.src.indexOf('/maxresdefault')>0)this.src=this.src.replace('/maxresdefault','/hqdefault')" onload="if(this.naturalWidth<200&amp;&amp;this.src.indexOf('/maxresdefault')>0)this.src=this.src.replace('/maxresdefault','/hqdefault')">
+          <span class="video-info">
+            <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            <span class="video-titulo" id="video-titulo">Como eu comecei a Pesim aos 16 anos</span>
+          </span>
+          <span class="sr-only"> (vídeo no YouTube)</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="pilha">
+    <!-- Faixa de confiança: fixa no HTML (não vem do NEXO) -->
+    <section class="faixa sobe" style="--i:0" aria-label="Por que comprar na Pesim">
+      <ul class="selos">
+        <li class="placa selo"><span class="selo-num">Desde 2019</span><span class="selo-rot">em Penha</span></li>
+        <li class="placa selo"><span class="selo-num">5,0 <span aria-hidden="true">★</span><span class="sr-only">estrelas</span></span><span class="selo-rot">no Google</span></li>
+        <li class="placa selo"><span class="selo-num">1 ano</span><span class="selo-rot">de garantia em tudo</span></li>
+      </ul>
+      <p class="faixa-nota">Primeira loja a oferecer 1 ano de garantia em todos os produtos</p>
+    </section>
+
     <nav aria-label="Links da Pesim">
       <!-- Conteúdo padrão (o mesmo de conteudo-padrao.json). O script redesenha a partir do NEXO. -->
       <ul class="links" id="links">
-        <li class="sobe" style="--i:0"><a class="placa link destaque" data-l="whatsapp" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20um%20atendimento." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="texto"><span class="titulo">Falar no WhatsApp</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
-        <li class="sobe" style="--i:1"><a class="placa link" data-l="assistencia" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg><span class="texto"><span class="titulo">Assistência técnica</span><span class="sub">Tela, bateria e reparos de iPhone</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
-        <li class="sobe" style="--i:2"><a class="placa link" data-l="troca" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-troca"/></svg><span class="texto"><span class="titulo">Vender ou trocar meu iPhone</span><span class="sub">Avaliamos o seu usado</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
-        <li class="sobe" style="--i:3"><a class="placa link" data-l="rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg><span class="texto"><span class="titulo">Como chegar</span><span class="sub">Rod. Paulo Stuart Wright, 239, Penha</span></span></a></li>
-        <li class="sobe" style="--i:4"><a class="placa link" data-l="youtube" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg><span class="texto"><span class="titulo">YouTube</span><span class="sub">Como comecei a Pesim aos 16 anos</span></span></a></li>
-        <li class="sobe" style="--i:5"><a class="placa link" data-l="instagram" href="https://www.instagram.com/pesim.sc/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg><span class="texto"><span class="titulo">Instagram</span><span class="sub">@pesim.sc</span></span></a></li>
+        <li class="sobe" style="--i:0"><a class="placa link destaque" data-l="whatsapp" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20falar%20com%20a%20equipe.%20Estou%20em%20(cidade)%3A%20" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="texto"><span class="titulo">Falar com a nossa equipe</span><span class="sub">Atendimento pelo WhatsApp</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
+        <li class="sobe" style="--i:1"><a class="placa link" data-l="assistencia" href="https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone.%20Modelo%3A%20%0AProblema%3A%20%0AEstou%20em%20(cidade)%3A%20" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg><span class="texto"><span class="titulo">Assistência técnica</span><span class="sub">Tela, bateria e reparos de iPhone</span><span class="sr-only"> (abre o WhatsApp)</span></span></a></li>
       </ul>
     </nav>
 
-    <section class="placa secao historia sobe" style="--i:7" id="historia" aria-labelledby="t-historia">
+    <section class="placa secao historia sobe" style="--i:7" id="historia" aria-labelledby="t-historia" hidden>
       <h2 id="t-historia">Nossa história</h2>
       <div id="historia-texto">
         <p>A Pesim nasceu em Penha, no litoral norte de Santa Catarina, pelas mãos do Pedro Souza, que começou a empreender aos 16 anos vendendo celulares. Em 2022 virou loja de verdade: a Pesim Imports.</p>
         <p>Hoje somos referência em iPhone na região: aparelhos novos e seminovos revisados, assistência técnica especializada, acessórios e garantia própria, com atendimento próximo e sem letra miúda.</p>
         <p>Mais de 19 mil pessoas acompanham a Pesim no Instagram. Se você está em Penha, Piçarras, Navegantes, Itajaí ou Balneário Camboriú, vem tomar um café com a gente.</p>
       </div>
-      <a class="ver-video" id="video" data-l="fixo-video" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
-        <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-        <span id="video-titulo">Como comecei a Pesim aos 16 anos</span>
-      </a>
     </section>
 
     <section class="placa secao loja sobe" style="--i:7" id="loja" aria-labelledby="t-loja" hidden>
@@ -641,20 +805,16 @@
   "versao": 0,
   "nome": "Pesim",
   "frase": "Celular no litoral",
-  "local": "Penha, Santa Catarina",
+  "local": "📍Penha - SC",
   "fundo": { "foto": null, "previa": null, "escurecer": 35, "foco": "centro" },
   "links": [
-    { "id": "whatsapp", "titulo": "Falar no WhatsApp", "subtitulo": "", "icone": "whatsapp", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20um%20atendimento.", "destaque": true },
-    { "id": "assistencia", "titulo": "Assistência técnica", "subtitulo": "Tela, bateria e reparos de iPhone", "icone": "chave", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone.", "destaque": false },
-    { "id": "troca", "titulo": "Vender ou trocar meu iPhone", "subtitulo": "Avaliamos o seu usado", "icone": "troca", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Quero%20avaliar%20meu%20iPhone%20para%20venda%20ou%20troca.", "destaque": false },
-    { "id": "rota", "titulo": "Como chegar", "subtitulo": "Rod. Paulo Stuart Wright, 239, Penha", "icone": "pino", "url": "https://www.google.com/maps/dir/?api=1&destination=Rod.%20Paulo%20Stuart%20Wright%2C%20239%2C%20Centro%2C%20Penha%20-%20SC%2C%2088385-000", "destaque": false },
-    { "id": "youtube", "titulo": "YouTube", "subtitulo": "Como comecei a Pesim aos 16 anos", "icone": "youtube", "url": "https://youtu.be/DRdm_w9K2hU", "destaque": false },
-    { "id": "instagram", "titulo": "Instagram", "subtitulo": "@pesim.sc", "icone": "instagram", "url": "https://www.instagram.com/pesim.sc/", "destaque": false }
+    { "id": "whatsapp", "titulo": "Falar com a nossa equipe", "subtitulo": "Atendimento pelo WhatsApp", "icone": "whatsapp", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Vim%20pelo%20site%20da%20Pesim%20e%20quero%20falar%20com%20a%20equipe.%20Estou%20em%20(cidade)%3A%20", "destaque": true },
+    { "id": "assistencia", "titulo": "Assistência técnica", "subtitulo": "Tela, bateria e reparos de iPhone", "icone": "chave", "url": "https://wa.me/5547991130102?text=Ol%C3%A1.%20Preciso%20de%20um%20or%C3%A7amento%20de%20reparo%20para%20o%20meu%20iPhone.%20Modelo%3A%20%0AProblema%3A%20%0AEstou%20em%20(cidade)%3A%20", "destaque": false }
   ],
   "historia": {
-    "mostrar": true,
+    "mostrar": false,
     "texto": "A Pesim nasceu em Penha, no litoral norte de Santa Catarina, pelas mãos do Pedro Souza, que começou a empreender aos 16 anos vendendo celulares. Em 2022 virou loja de verdade: a Pesim Imports.\n\nHoje somos referência em iPhone na região: aparelhos novos e seminovos revisados, assistência técnica especializada, acessórios e garantia própria, com atendimento próximo e sem letra miúda.\n\nMais de 19 mil pessoas acompanham a Pesim no Instagram. Se você está em Penha, Piçarras, Navegantes, Itajaí ou Balneário Camboriú, vem tomar um café com a gente.",
-    "videoTitulo": "Como comecei a Pesim aos 16 anos",
+    "videoTitulo": "Como eu comecei a Pesim aos 16 anos",
     "videoUrl": "https://youtu.be/DRdm_w9K2hU"
   },
   "loja": { "mostrar": false }
@@ -787,6 +947,7 @@
     ul.appendChild(novos);
   }
 
+  // A seção de texto "Nossa história" obedece a historia.mostrar; o vídeo tem o seu cartão (abaixo)
   function desenharHistoria(h) {
     var secao = document.getElementById('historia');
     secao.hidden = !h.mostrar || !h.texto;
@@ -795,13 +956,202 @@
     h.texto.split(/\n\s*\n/).forEach(function (par) {
       if (par.trim()) caixa.appendChild(el('p', null, par.trim()));
     });
-    var video = document.getElementById('video');
-    video.hidden = !h.videoUrl;
-    if (h.videoUrl) {
-      apontar(video, h.videoUrl);
-      document.getElementById('video-titulo').textContent = h.videoTitulo || 'Assistir ao vídeo';
-    }
   }
+
+  // ---------- Cartão do vídeo ----------
+  // Começo do vídeo da história (DRdm_w9K2hU), em segundos. Pela transcrição do YouTube, 0:00-0:02 é só
+  // vinheta com música e às 0:02 o Pedro começa: "Então, como que eu comecei a Pesim, né?" (os "16 anos"
+  // vêm às 0:17, no meio dessa mesma fala). Vale só para esse vídeo; outro vídeo começa do 0, ou do ?t=
+  // que vier no próprio link.
+  var VIDEO_INICIO = 2;
+  var VIDEO_INICIO_ID = 'DRdm_w9K2hU';
+  var cartaoVideo = document.getElementById('video');
+  var capaVideo = document.getElementById('video-capa');
+  var imgVideo = document.getElementById('video-img');
+  var menosMovimento = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var vid = { url: null, id: null, inicio: 0, titulo: '', player: null, toque: null, liberado: false };
+
+  // Só YouTube: youtu.be/<ID>, youtube.com/watch?v=<ID>, youtube.com/shorts/<ID>; ID com 11 caracteres
+  function idYouTube(url) {
+    try {
+      var u = new URL(url), host = u.hostname.replace(/^(www|m)\./, ''), id = null;
+      if (host === 'youtu.be') id = u.pathname.split('/')[1];
+      else if (host === 'youtube.com') {
+        if (u.pathname === '/watch') id = u.searchParams.get('v');
+        else { var m = u.pathname.match(/^\/shorts\/([^\/]+)/); if (m) id = m[1]; }
+      }
+      return /^[A-Za-z0-9_-]{11}$/.test(id || '') ? id : null;
+    } catch (e) { return null; }
+  }
+  function inicioDo(url, id) {
+    try {
+      var t = new URL(url).searchParams.get('t') || '';
+      if (/^\d{1,5}s?$/.test(t)) return parseInt(t, 10);
+    } catch (e) {}
+    return id === VIDEO_INICIO_ID ? VIDEO_INICIO : 0;
+  }
+  var ORIGEM_YT = 'https://www.youtube-nocookie.com';
+  function urlPlayer(comSom) {
+    var base = ORIGEM_YT + '/embed/' + vid.id + '?autoplay=1';
+    var fim = '&playsinline=1&rel=0&modestbranding=1&start=' + vid.inicio;
+    if (comSom) return base + '&mute=0&controls=1' + fim;
+    // Sem som, com a API do player ligada só para tirar as legendas (ver semLegendas)
+    var api = '&enablejsapi=1' + (/^https?:/.test(location.origin) ? '&origin=' + encodeURIComponent(location.origin) : '');
+    return base + '&mute=1&loop=1&playlist=' + vid.id + '&controls=0' + fim + api;
+  }
+
+  function mostrarPlayer(f) {
+    if (f === vid.player) f.classList.add('visivel');
+  }
+
+  // Sem som, o YouTube liga sozinho a legenda automática, que fica embaixo da pílula e erra o nome da loja
+  // ("PCIN"). Pela API do player (mensagens entre a página e o quadro), o módulo de legendas é desligado.
+  function falarComPlayer(f, o) {
+    try { f.contentWindow.postMessage(JSON.stringify(o), ORIGEM_YT); } catch (e) {}
+  }
+  function semLegendas(f) {
+    var vezes = 0;
+    var relogio = setInterval(function () {
+      // "listening" até o player responder (onReady); depois disso a mensagem abaixo cuida do resto
+      if (f !== vid.player || f.dataset.som || f.dataset.pronto || ++vezes > 20) { clearInterval(relogio); return; }
+      falarComPlayer(f, { event: 'listening', id: 1, channel: 'widget' });
+    }, 250);
+  }
+  window.addEventListener('message', function (e) {
+    var f = vid.player;
+    if (!f || e.origin !== ORIGEM_YT || e.source !== f.contentWindow || f.dataset.som) return;
+    var d;
+    try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (!d || typeof d.event !== 'string') return;
+    if (d.event === 'onReady') f.dataset.pronto = '1';
+    // A legenda entra quando o vídeo começa a tocar (e de novo a cada volta): desliga nessa hora e 1 s depois
+    var tocando = d.event === 'infoDelivery' && d.info && d.info.playerState === 1;
+    // No começo o YouTube mostra por ~3 s o título, o canal e os botões dele por cima do vídeo: o quadro só
+    // aparece (em fade sobre a capa) depois que essa camada some
+    if (tocando && !f.dataset.tocou) { f.dataset.tocou = '1'; setTimeout(function () { mostrarPlayer(f); }, 3500); }
+    var legendas = d.event === 'apiInfoDelivery' && d.info && Array.isArray(d.info.namespaces) && d.info.namespaces.indexOf('captions') >= 0;
+    if (!tocando && !legendas) return;
+    var tirar = function () { falarComPlayer(f, { event: 'command', func: 'unloadModule', args: ['captions'], id: 1, channel: 'widget' }); };
+    tirar();
+    if (tocando) setTimeout(function () { if (f === vid.player && !f.dataset.som) tirar(); }, 1000);
+  });
+
+  function desmontarPlayer() {
+    if (vid.player) { vid.player.remove(); vid.player = null; }
+    if (vid.toque) { vid.toque.remove(); vid.toque = null; }
+    cartaoVideo.classList.remove('vivo');
+    capaVideo.removeAttribute('tabindex');
+    capaVideo.removeAttribute('aria-hidden');
+  }
+
+  // Sem som: toca em silêncio por cima da capa, com o botão "Toque para ouvir" cobrindo o cartão inteiro.
+  // Com som: o mesmo quadro recomeça do início com som e controles, e passa a receber os toques.
+  function montarPlayer(comSom) {
+    if (!vid.id) return;
+    var f = vid.player;
+    if (!f) {
+      f = document.createElement('iframe');
+      f.className = 'video-player';
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      f.addEventListener('load', function () {
+        if (f.dataset.som) return mostrarPlayer(f);
+        semLegendas(f);
+        // Rede de segurança: se o player não conversar (API bloqueada), aparece assim mesmo
+        setTimeout(function () { mostrarPlayer(f); }, 6000);
+      });
+      vid.player = f;
+    }
+    f.title = vid.titulo;
+    if (comSom) f.dataset.som = '1';
+    f.src = urlPlayer(comSom);
+    if (!f.parentNode) cartaoVideo.insertBefore(f, capaVideo.nextSibling);
+    cartaoVideo.classList.add('vivo');
+    capaVideo.tabIndex = -1;
+    capaVideo.setAttribute('aria-hidden', 'true');
+    if (comSom) {
+      if (vid.toque) { vid.toque.remove(); vid.toque = null; }
+      f.classList.add('visivel');
+      f.removeAttribute('tabindex');
+      f.removeAttribute('aria-hidden');
+      return;
+    }
+    f.tabIndex = -1;
+    f.setAttribute('aria-hidden', 'true');
+    if (!vid.toque) {
+      var b = el('button', 'video-toque');
+      b.type = 'button';
+      b.setAttribute('data-l', 'fixo-video'); // o aviso de clique sai pelo caminho normal ([data-l])
+      var pilula = el('span', 'ouvir');
+      var som = icone('som');
+      som.removeAttribute('class');
+      pilula.appendChild(som);
+      pilula.appendChild(el('span', null, 'Toque para ouvir'));
+      b.appendChild(el('span', 'video-titulo'));
+      b.appendChild(pilula);
+      b.addEventListener('click', function () { montarPlayer(true); });
+      vid.toque = b;
+      cartaoVideo.appendChild(b);
+    }
+    escreverTituloVideo();
+  }
+
+  // Um título, todos os lugares: capa, botão e o nome do quadro
+  function escreverTituloVideo() {
+    document.getElementById('video-titulo').textContent = vid.titulo;
+    if (vid.toque) {
+      vid.toque.querySelector('.video-titulo').textContent = vid.titulo;
+      vid.toque.setAttribute('aria-label', 'Ouvir o vídeo com som: ' + vid.titulo);
+    }
+    if (vid.player) vid.player.title = vid.titulo;
+  }
+
+  function desenharVideo(h) {
+    cartaoVideo.hidden = !h.videoUrl;
+    vid.titulo = h.videoTitulo || 'Assistir ao vídeo';
+    if (!h.videoUrl) { desmontarPlayer(); vid.url = vid.id = null; return; }
+    if (h.videoUrl !== vid.url) {
+      // Vídeo novo (ou o primeiro): capa nova e, se já pode, o player recomeça
+      desmontarPlayer();
+      vid.url = h.videoUrl;
+      vid.id = idYouTube(h.videoUrl);
+      vid.inicio = inicioDo(h.videoUrl, vid.id);
+      apontar(capaVideo, h.videoUrl);
+      cartaoVideo.classList.toggle('generico', !vid.id);
+      imgVideo.hidden = !vid.id;
+      if (vid.id) {
+        // Mesma capa do HTML (ou a hqdefault, se a grande faltou): não pede de novo
+        if (imgVideo.src.indexOf('/vi/' + vid.id + '/') < 0) imgVideo.src = 'https://i.ytimg.com/vi/' + vid.id + '/maxresdefault.jpg';
+      } else {
+        imgVideo.removeAttribute('src');
+      }
+      if (vid.liberado && vid.id && !menosMovimento) montarPlayer(false);
+    }
+    escreverTituloVideo();
+  }
+
+  // Toque na capa com JavaScript (menos movimento, ou antes de o player sem som entrar): o player entra
+  // com som no lugar da capa. Ctrl/Cmd+clique continua abrindo o YouTube em outra aba.
+  capaVideo.addEventListener('click', function (e) {
+    if (!vid.id || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    montarPlayer(true);
+  });
+
+  // O player só entra 300 ms depois de a página aparecer (a primeira tela não espera o YouTube)
+  function liberarVideo() {
+    vid.liberado = true;
+    if (vid.id && !vid.player && !menosMovimento) montarPlayer(false);
+  }
+  (function quandoPronta() {
+    function seguir() { setTimeout(liberarVideo, 300); }
+    if (html.classList.contains('pronta')) return seguir();
+    var vigia = new MutationObserver(function () {
+      if (html.classList.contains('pronta')) { vigia.disconnect(); seguir(); }
+    });
+    vigia.observe(html, { attributes: true, attributeFilter: ['class'] });
+  })();
 
   // ---------- Fundo ----------
   var foto = document.getElementById('fundo-foto');
@@ -874,6 +1224,7 @@
     local.textContent = c.local; local.hidden = !c.local;
     desenharLinks(c.links);
     desenharHistoria(c.historia);
+    desenharVideo(c.historia);
     document.getElementById('loja').hidden = !c.loja.mostrar;
     aplicarFundo(c.fundo);
   }
