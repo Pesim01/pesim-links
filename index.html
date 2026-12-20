@@ -212,11 +212,11 @@
     font-weight: 500;
     line-height: 1.25;
   }
-  /* Frase comprida (mais de 40 letras, o JS liga a classe): letra menor e a caixa com 17em, que é a largura da
-     primeira frase ("Confiança não se promete, se prova." mede 16,1em em Urbanist 500; com "Isso", 18em): sai uma
-     frase por linha. Sem text-wrap: balance de propósito: o balance escolhe as linhas mais iguais e quebraria em
-     "se / prova." (223 x 239 px em vez de 274 x 188). 17px cabe em 2 linhas até em tela de 320 px. */
-  .frase.longa { max-width: 17em; font-size: 17px; }
+  /* Frase comprida (mais de 40 letras, o JS liga a classe): letra menor e a caixa com 16,5em, logo acima da
+     primeira frase ("Confiança não se promete, se prova." mede 16,1em em Urbanist 500; com o " E" da segunda,
+     16,9em): sai uma frase por linha, e o "E" não sobe para a primeira. Sem text-wrap: balance de propósito: o
+     balance escolhe as linhas mais iguais e quebraria em "se / prova.". 17px cabe em 2 linhas até em tela de 320 px. */
+  .frase.longa { max-width: 16.5em; font-size: 17px; }
   .local {
     margin-top: 4px;
     color: rgba(255, 255, 255, .8);
@@ -436,6 +436,14 @@
   /* Parado no pôster (menos movimento, ou o aparelho não deixou tocar sozinho): bolinha de play no lugar da pílula */
   .video.parado .video-toque .play { display: grid; }
   .video.parado .ouvir { display: none; }
+  /* Vídeo próprio: a pílula "Toque na tela para ouvir" só aparece no estado sem-som (com som, fica só o título) */
+  .video.arquivo .ouvir { display: none; }
+  .video.arquivo.sem-som .ouvir { display: inline-flex; }
+  /* Tela cheia do cartão (computador, iPad, Android): o vídeo inteiro sobre o preto, sem nada por cima e sem os
+     controles do navegador; o toque (ou Esc) sai dela */
+  .video:fullscreen { border-radius: 0; background: #000; box-shadow: none; }
+  .video:fullscreen .video-midia { object-fit: contain; object-position: 50% 50%; border-radius: 0; background: #000; }
+  .video:fullscreen .video-toque::before, .video:fullscreen .video-toque > * { display: none; }
 
   /* ---------- Avaliações do Google (fixas no HTML, logo abaixo do vídeo) ---------- */
   /* Prints reais do Google (avaliacoes/*.webp), soltos como cartões flutuando: cada um com a sua largura, o seu
@@ -816,12 +824,13 @@
         <div class="nome-linha"><img class="bandeira" src="assets/bandeira-branca.png" width="279" height="295" alt=""><h1 class="nome" id="nome">Pesim</h1></div>
         <div class="horizonte" aria-hidden="true"></div>
       </div>
-      <p class="frase longa" id="frase">Confiança não se promete, se prova. Isso fazemos desde 2019.</p>
+      <p class="frase longa" id="frase">Confiança não se promete, se prova. E isso fazemos desde 2019.</p>
       <p class="local" id="local">📍Penha - SC</p>
       <!-- Cartão do vídeo (historia.videoUrl). Aparece mesmo com a história desligada.
            Vídeo próprio (.mp4, .m4v, .webm, padrão: video/pesim-loja.mp4, que em pesim.com.br é
            https://pesim.com.br/video/pesim-loja.mp4): toca sem som no próprio cartão, com ou sem JavaScript.
-           Sem JavaScript a capa por cima abre o vídeo com som; com JavaScript o toque liga o som ali mesmo.
+           Sem JavaScript a capa por cima abre o vídeo com som; com JavaScript ele tenta tocar com som ao entrar,
+           liga o som no primeiro gesto na página e o toque no cartão abre o vídeo inteiro em tela cheia.
            YouTube: sem JavaScript a capa abre o YouTube; com JavaScript o script põe o player sem som por cima. -->
       <div class="placa video arquivo" id="video">
         <video class="video-midia" id="video-midia" src="video/pesim-loja.mp4" poster="video/pesim-loja.jpg" playsinline muted autoplay loop preload="metadata" aria-hidden="true" tabindex="-1"></video>
@@ -831,7 +840,7 @@
             <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
             <span class="video-titulo" id="video-titulo">Conheça a Pesim</span>
           </span>
-          <span class="sr-only" id="video-aviso"> (abre o vídeo com som)</span>
+          <span class="sr-only" id="video-aviso"> (toque para ver o vídeo com som)</span>
         </a>
       </div>
       <!-- Avaliações do Google: fixas no HTML (não vêm do NEXO): prints de site-links/avaliacoes/ -->
@@ -932,7 +941,7 @@
 {
   "versao": 0,
   "nome": "Pesim",
-  "frase": "Confiança não se promete, se prova. Isso fazemos desde 2019.",
+  "frase": "Confiança não se promete, se prova. E isso fazemos desde 2019.",
   "local": "📍Penha - SC",
   "fundo": { "foto": null, "previa": null, "escurecer": 35, "foco": "centro" },
   "links": [
@@ -1011,7 +1020,7 @@
     return {
       versao: typeof d.versao === 'number' ? d.versao : 0,
       nome: texto(d.nome, 40) || 'Pesim',
-      frase: texto(d.frase, 60),
+      frase: texto(d.frase, 80), /* o NEXO aceita até 80 letras */
       local: texto(d.local, 60),
       fundo: {
         foto: urlSegura(f.foto, ['https:', 'http:']),
@@ -1099,7 +1108,7 @@
   var midia = document.getElementById('video-midia');
   var avisoCapa = document.getElementById('video-aviso');
   var menosMovimento = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var vid = { url: null, id: null, arquivo: false, comSom: false, inicio: 0, titulo: '', player: null, toque: null, liberado: false };
+  var vid = { url: null, id: null, arquivo: false, estado: null, vez: 0, inicio: 0, titulo: '', player: null, toque: null, liberado: false };
 
   // Vídeo próprio: o endereço termina em .mp4, .m4v ou .webm (sem contar ?... e #...)
   function ehArquivo(url) {
@@ -1225,9 +1234,9 @@
     escreverTituloVideo();
   }
 
-  // Botão transparente que cobre o cartão: título e a pílula "Toque para ouvir" (ou a bolinha de play, quando o
-  // vídeo está parado). Serve ao YouTube e ao vídeo próprio.
-  function criarToque(aoTocar) {
+  // Botão transparente que cobre o cartão: título e a pílula "Toque para ouvir" (no vídeo próprio, "Toque na tela
+  // para ouvir", só no estado sem-som) ou a bolinha de play, quando o vídeo está parado. Serve aos dois vídeos.
+  function criarToque(aoTocar, textoPilula) {
     var b = el('button', 'video-toque');
     b.type = 'button';
     b.setAttribute('data-l', 'fixo-video'); // o aviso de clique sai pelo caminho normal ([data-l])
@@ -1243,7 +1252,7 @@
     var som = icone('som');
     som.removeAttribute('class');
     pilula.appendChild(som);
-    pilula.appendChild(el('span', null, 'Toque para ouvir'));
+    pilula.appendChild(el('span', null, textoPilula || 'Toque para ouvir'));
     b.appendChild(linha);
     b.appendChild(pilula);
     b.addEventListener('click', aoTocar);
@@ -1252,37 +1261,146 @@
   }
 
   // ---------- Vídeo próprio (.mp4): o <video> do HTML ----------
-  // Sem som e em volta desde a primeira pintura (atributos do HTML). O toque recomeça do início com som e controles.
-  function parado(sim) { cartaoVideo.classList.toggle('parado', sim && !vid.comSom); }
-  function tocarSemSom() {
-    midia.muted = true;
+  // Pedido do Pedro (20/12/2026): ao entrar, o vídeo já toca COM SOM, sem precisar tocar nele, e sem botão de
+  // mudo. O iPhone e o Chrome só deixam sair som depois do primeiro gesto da pessoa na página; por isso há três
+  // estados (classe no #video):
+  //   com-som  o aparelho deixou: toca com som, em volta; por cima, só o título.
+  //   sem-som  o aparelho barrou o som: toca sem som, com a pílula "Toque na tela para ouvir"; o PRIMEIRO gesto em
+  //            qualquer lugar da página liga o som (o navegador só aceita dentro do próprio gesto: nada de espera
+  //            antes do play). Toque em link que leva para fora (WhatsApp, Google, telefone) não conta: a pessoa
+  //            está saindo, e o som ficaria tocando na aba de trás.
+  //   parado   nem sem som ele deixou tocar (iPhone com pouca bateria), ou a pessoa pede menos movimento: a capa
+  //            com a bolinha de play.
+  // O toque no cartão, em qualquer estado, recomeça do início com som, em tela cheia; ao sair dela, o vídeo segue
+  // tocando em volta, com som, no cartão. Os controles do navegador (que têm o mudo) nunca aparecem no cartão.
+  var GESTOS = ['pointerup', 'touchend', 'click', 'keydown'];
+  var OPCOES_GESTO = { capture: true, passive: true };
+  var esperandoGesto = false;
+
+  function estadoVideo(e) {
+    vid.estado = e;
+    ['com-som', 'sem-som', 'parado'].forEach(function (c) { cartaoVideo.classList.toggle(c, c === e); });
+    if (e === 'sem-som') esperarGesto(); else largarGesto();
+    escreverTituloVideo();
+  }
+  function esperarGesto() {
+    if (esperandoGesto) return;
+    esperandoGesto = true;
+    GESTOS.forEach(function (t) { document.addEventListener(t, aoGesto, OPCOES_GESTO); });
+  }
+  function largarGesto() {
+    if (!esperandoGesto) return;
+    esperandoGesto = false;
+    GESTOS.forEach(function (t) { document.removeEventListener(t, aoGesto, OPCOES_GESTO); });
+  }
+  // play() sem quebrar em navegador sem promessa e sem erro solto no console; seBarrar recebe o erro
+  function darPlay(seBarrar) {
     var p;
-    try { p = midia.play(); } catch (e) { parado(true); return; }
-    if (p && p.catch) p.catch(function (e) {
-      // NotAllowedError = o aparelho não deixou tocar sozinho (ex.: iPhone com pouca bateria): fica a bolinha de play.
-      // AbortError = o endereço trocou no meio; o novo segue sozinho.
-      if (e && e.name === 'NotAllowedError') parado(true);
+    try { p = midia.play(); } catch (e) { if (seBarrar) seBarrar(e); return; }
+    if (p && p.then) p.then(null, function (e) { if (seBarrar) seBarrar(e); });
+  }
+  function ligarSom() {
+    midia.muted = false;
+    midia.volume = 1;
+  }
+
+  // Ao entrar: tenta com som; se o aparelho barrar, toca sem som; se nem assim, fica parado
+  function tentarComSom() {
+    var vez = vid.vez, p;
+    ligarSom();
+    try { p = midia.play(); } catch (e) { tocarSemSom(); return; }
+    if (!p || !p.then) { if (!midia.muted && !midia.paused) estadoVideo('com-som'); else tocarSemSom(); return; }
+    p.then(function () {
+      if (vez !== vid.vez) return;
+      if (!midia.muted && !midia.paused) estadoVideo('com-som'); else tocarSemSom();
+    }, function (e) {
+      // AbortError = o endereço trocou no meio; quem trocou recomeça a conta
+      if (vez === vid.vez && !(e && e.name === 'AbortError')) tocarSemSom();
     });
   }
-  midia.addEventListener('playing', function () { parado(false); });
-
-  function ouvirArquivo() {
-    vid.comSom = true;
-    if (vid.toque) { vid.toque.remove(); vid.toque = null; }
-    cartaoVideo.classList.remove('parado');
-    midia.muted = false;
-    try { midia.currentTime = 0; } catch (e) {}
-    midia.controls = true;
-    midia.removeAttribute('aria-hidden');
-    midia.removeAttribute('tabindex');
-    midia.setAttribute('aria-label', vid.titulo);
-    var p;
-    try { p = midia.play(); } catch (e) {}
-    if (p && p.catch) p.catch(function () {}); // não tocou: os controles ficam à vista para a pessoa tocar
-    try { midia.focus({ preventScroll: true }); } catch (e) {}
+  function tocarSemSom() {
+    var vez = vid.vez, p;
+    midia.muted = true;
+    try { p = midia.play(); } catch (e) { estadoVideo('parado'); return; }
+    if (!p || !p.then) { estadoVideo(midia.paused ? 'parado' : 'sem-som'); return; }
+    p.then(function () {
+      if (vez === vid.vez) estadoVideo('sem-som');
+    }, function (e) {
+      // NotAllowedError = o aparelho não deixou tocar nem sem som (ex.: iPhone com pouca bateria): bolinha de play
+      if (vez === vid.vez && e && e.name === 'NotAllowedError') estadoVideo('parado');
+    });
   }
 
+  // Sem som: o primeiro gesto liga o som, dentro do próprio gesto
+  function aoGesto(e) {
+    if (vid.estado !== 'sem-som') { largarGesto(); return; }
+    var alvo = e.target && e.target.closest && e.target.closest('a[href]');
+    if (alvo && (alvo.target === '_blank' || /^(tel|mailto):/i.test(alvo.getAttribute('href')))) return;
+    var vez = vid.vez;
+    ligarSom();
+    darPlay(function (x) {
+      // O Safari pode barrar depois da conta abaixo: volta sem som e espera o próximo gesto
+      if (vez === vid.vez && vid.estado === 'com-som' && x && x.name === 'NotAllowedError') voltarSemSom();
+    });
+    if (!midia.muted && !midia.paused) estadoVideo('com-som');
+    else voltarSemSom(); // o gesto não valeu (ex.: o fim de uma rolagem): segue sem som, esperando o próximo
+  }
+  function voltarSemSom() {
+    midia.muted = true;
+    darPlay();
+    estadoVideo('sem-som');
+  }
+
+  // Toque no cartão: o vídeo inteiro, do começo, com som e em tela cheia (o aviso fixo-video sai uma vez, pelo
+  // [data-l] do botão). Já em tela cheia, o toque sai dela.
+  function telaCheiaAberta() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function verInteiro() {
+    if (telaCheiaAberta()) {
+      try { var r = document.exitFullscreen(); if (r && r.then) r.then(null, function () {}); } catch (e) {}
+      return;
+    }
+    try { midia.currentTime = 0; } catch (e) {}
+    midia.loop = true;
+    ligarSom();
+    darPlay(function (x) { if (x && x.name === 'NotAllowedError') tocarSemSom(); });
+    if (!midia.muted) estadoVideo('com-som');
+    entrarTelaCheia();
+    var b = vid.toque;
+    setTimeout(function () { if (b) b.removeAttribute('data-l'); }, 0);
+  }
+  function entrarTelaCheia() {
+    // Computador, iPad e Android: o próprio cartão em tela cheia, sem os controles do navegador (que têm o mudo).
+    // iPhone (só deixa vídeo em tela cheia): o reprodutor do próprio aparelho.
+    if (cartaoVideo.requestFullscreen && document.fullscreenEnabled) {
+      try {
+        var r = cartaoVideo.requestFullscreen();
+        if (r && r.then) r.then(null, telaCheiaDoAparelho);
+        return;
+      } catch (e) {}
+    }
+    telaCheiaDoAparelho();
+  }
+  function telaCheiaDoAparelho() {
+    try { if (midia.webkitEnterFullscreen) midia.webkitEnterFullscreen(); } catch (e) {}
+  }
+  // Ao sair da tela cheia (e ao voltar para a página, que o iPhone pausa quando sai da frente): segue tocando
+  // em volta, com som, no cartão
+  function seguirNoCartao() {
+    if (!vid.arquivo || !vid.estado || telaCheiaAberta()) return;
+    if (vid.estado === 'sem-som') { voltarSemSom(); return; }
+    if (vid.estado !== 'com-som') return;
+    midia.loop = true;
+    ligarSom();
+    darPlay(function (x) { if (x && x.name === 'NotAllowedError') tocarSemSom(); });
+  }
+  midia.addEventListener('webkitendfullscreen', seguirNoCartao);
+  document.addEventListener('fullscreenchange', seguirNoCartao);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && midia.paused) seguirNoCartao();
+  });
+
   function montarArquivo() {
+    vid.vez++;
     // O endereço do HTML já é o mesmo do padrão em pesim.com.br: compara o endereço completo para não recarregar
     if (midia.src !== vid.url) midia.src = vid.url;
     var capa = posterDe(vid.url);
@@ -1290,25 +1408,26 @@
     midia.hidden = false;
     midia.loop = true;
     midia.controls = false;
-    midia.setAttribute('aria-hidden', 'true'); // enquanto toca sem som, quem fala pelo cartão é o botão
+    midia.setAttribute('aria-hidden', 'true'); // quem fala pelo cartão é o botão
     midia.tabIndex = -1;
-    midia.removeAttribute('aria-label');
     capaVideo.hidden = true; // a capa (link) é só para quem está sem JavaScript
-    if (!vid.toque) criarToque(ouvirArquivo);
+    if (!vid.toque) criarToque(verInteiro, 'Toque na tela para ouvir');
     if (menosMovimento) {
       // Menos movimento: nada toca sozinho; fica o pôster com a bolinha de play
       midia.autoplay = false;
       midia.pause();
-      parado(true);
+      estadoVideo('parado');
     } else {
       midia.autoplay = true;
-      tocarSemSom();
+      tentarComSom();
     }
   }
 
   function desmontarArquivo() {
-    vid.comSom = false;
-    cartaoVideo.classList.remove('parado');
+    vid.vez++;
+    vid.estado = null;
+    cartaoVideo.classList.remove('com-som', 'sem-som', 'parado');
+    largarGesto();
     capaVideo.hidden = false;
     if (midia.hidden) return;
     midia.pause();
@@ -1324,7 +1443,9 @@
     document.getElementById('video-titulo').textContent = vid.titulo;
     if (vid.toque) {
       vid.toque.querySelector('.video-titulo').textContent = vid.titulo;
-      vid.toque.setAttribute('aria-label', 'Ouvir o vídeo com som: ' + vid.titulo);
+      vid.toque.setAttribute('aria-label', !vid.arquivo ? 'Ouvir o vídeo com som: ' + vid.titulo
+        : vid.estado === 'com-som' ? vid.titulo + ': o vídeo toca com som; toque para ver em tela cheia'
+        : vid.titulo + ': toque para ver o vídeo com som, em tela cheia');
     }
     if (vid.player) vid.player.title = vid.titulo;
   }
@@ -1341,7 +1462,7 @@
       vid.id = vid.arquivo ? null : idYouTube(h.videoUrl);
       vid.inicio = inicioDo(h.videoUrl, vid.id);
       apontar(capaVideo, h.videoUrl);
-      avisoCapa.textContent = vid.arquivo ? ' (abre o vídeo com som)' : vid.id ? ' (vídeo no YouTube)' : ' (abre o vídeo)';
+      avisoCapa.textContent = vid.arquivo ? ' (toque para ver o vídeo com som)' : vid.id ? ' (vídeo no YouTube)' : ' (abre o vídeo)';
       cartaoVideo.classList.toggle('arquivo', vid.arquivo);
       cartaoVideo.classList.toggle('generico', !vid.id && !vid.arquivo);
       imgVideo.hidden = !vid.id;
@@ -1351,7 +1472,7 @@
       } else {
         imgVideo.removeAttribute('src');
       }
-      if (vid.arquivo) { vid.comSom = false; montarArquivo(); }
+      if (vid.arquivo) montarArquivo();
       else {
         desmontarArquivo();
         if (vid.liberado && vid.id && !menosMovimento) montarPlayer(false);
