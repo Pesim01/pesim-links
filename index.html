@@ -306,6 +306,9 @@
   @media (hover: hover) {
     .link:hover::after, .pilula:hover::after, .linha-tel:hover::after { opacity: .06; }
     .video-capa:hover .play, .video-toque:hover .ouvir { transform: scale(1.04); }
+    /* print sob o mouse: endireita, sobe um pouco e para de flutuar */
+    .print a:hover { transform: rotate(0deg) translateY(-4px); } /* sem scale: o print ficaria borrado */
+    .print a:hover img { animation-play-state: paused; }
   }
 
   /* ---------- Cartão do vídeo (logo abaixo do local) ---------- */
@@ -430,8 +433,10 @@
   .video.parado .ouvir { display: none; }
 
   /* ---------- Avaliações do Google (fixas no HTML, logo abaixo do vídeo) ---------- */
-  /* Celular: fila que desliza de lado, de ponta a ponta da tela, com a borda da próxima à vista.
-     Computador: grade (3 colunas quando a coluna tem largura; 2 ou 1 em tela mais estreita). */
+  /* Prints reais do Google (avaliacoes/*.webp), soltos como cartões flutuando: cada um com a sua largura, o seu
+     lado, uma rotação leve e uma sobreposição pequena (só na margem branca do print de baixo, nunca no texto).
+     Três camadas: o <li> posiciona, o <a> gira (e endireita no hover), a <img> flutua (sobe e desce devagar).
+     Celular: coluna solta. Computador: nuvem em duas colunas desencontradas (ver o bloco do computador). */
   .avaliacoes { align-self: stretch; min-width: 0; margin-top: 20px; }
   .avaliacoes-topo {
     display: flex;
@@ -449,50 +454,29 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .estrela, .estrelas { color: #FBBC04; }
-  .avaliacoes-fila {
-    display: flex;
-    gap: 10px;
-    margin: 0 calc(-1 * var(--margem-d) - 4px) -24px calc(-1 * var(--margem) - 4px);
-    /* 28 px embaixo (24 devolvidos pela margem): a sombra das placas não é cortada pela rolagem */
-    padding: 12px calc(var(--margem-d) + 4px) 28px calc(var(--margem) + 4px);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: calc(var(--margem) + 4px);
-    scrollbar-width: none;
-    list-style: none;
+  .estrela { color: #FBBC04; }
+  .nuvem { display: flex; flex-direction: column; margin: 0; padding: 14px 0 6px; list-style: none; }
+  .print { position: relative; width: min(var(--w), 340px); margin-top: var(--mt); align-self: var(--lado); }
+  .print a {
+    display: block;
+    border-radius: 18px;
+    transform: rotate(var(--rot));
+    transition: transform .35s var(--saida);
   }
-  .avaliacoes-fila::-webkit-scrollbar { display: none; }
-  .avaliacao {
-    flex: 0 0 84%;
-    min-width: 0;
-    scroll-snap-align: start;
-    padding: 14px 16px;
-    text-shadow: none;
+  .print img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    background: #fff; /* enquanto o print carrega, um cartão branco do mesmo tamanho (não uma caixa vazia) */
+    box-shadow: 0 22px 48px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .25);
   }
-  .autor { display: flex; align-items: center; gap: 10px; }
-  .avatar {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .14);
-    color: var(--texto);
-    font: 600 16px/1 var(--corpo);
-  }
-  .autor-texto { display: flex; flex-direction: column; min-width: 0; }
-  .autor-nome { color: var(--texto); font-size: 15px; font-weight: 600; line-height: 1.3; }
-  .autor-quando { color: var(--texto-3); font-size: 13px; font-weight: 500; line-height: 1.3; }
-  .estrelas { display: block; margin-top: 10px; font-size: 14px; line-height: 1; letter-spacing: 1px; }
-  .avaliacao-texto { margin-top: 8px; color: var(--texto-2); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+  .print:hover, .print:focus-within { z-index: 2; } /* o print em foco ou sob o mouse vem para a frente */
   .avaliacoes .avaliacoes-todas {
     position: relative;
-    z-index: 1; /* por cima do pé da fila (a margem negativa da sombra) */
+    z-index: 3; /* por cima da sombra dos prints */
     display: flex;
     width: 100%;
-    margin-top: 12px;
+    margin-top: 16px;
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     backdrop-filter: blur(16px) saturate(160%);
   }
@@ -686,17 +670,17 @@
     .video.arquivo { width: auto; height: min(72vh, 640px); aspect-ratio: 9 / 16; }
     .video.arquivo .video-midia { object-position: 50% 50%; }
     .avaliacoes { margin-top: 28px; container-type: inline-size; }
-    .avaliacoes-fila {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      margin: 0;
-      padding: 12px 0 0;
-      overflow: visible;
-      scroll-snap-type: none;
+    /* Nuvem: com a coluna de 640 px ou mais (tela de ~1310 px para cima; 694 px em 1400) os prints saem do fluxo
+       e ficam soltos em duas colunas desencontradas, com --x, --y e --wd em cqw (1% da largura da coluna), então
+       tudo escala junto e nada passa da coluna. A altura vem das alturas reais das imagens (altura × largura
+       exibida / 640): a coluna da esquerda acaba em 101,7 cqw, a da direita em 112,4; 114 cqw dá folga para a
+       rotação. Coluna mais estreita (tela de 900 a ~1310 px): fica a coluna solta do celular. */
+    @container (min-width: 640px) {
+      .nuvem { position: relative; display: block; height: 114cqw; padding: 0; margin-top: 18px; }
+      .print { position: absolute; left: var(--x); top: var(--y); width: var(--wd); margin: 0; }
+      .print a { transform: rotate(var(--rotd, var(--rot))); }
     }
-    @container (min-width: 440px) { .avaliacoes-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @container (min-width: 640px) { .avaliacoes-fila { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .avaliacoes .avaliacoes-todas { display: inline-flex; width: auto; }
+    .avaliacoes .avaliacoes-todas { display: inline-flex; width: auto; margin-top: 16px; }
     .selo-num { font-size: 24px; }
     .pilha { position: sticky; top: 0; align-self: start; padding: clamp(56px, 13vh, 132px) 0 56px; }
     .rodape { margin-top: 48px; }
@@ -725,7 +709,10 @@
     .abrir .horizonte { animation: desenhar 520ms var(--saida) 180ms both; }
     .abrir .sobe { animation: subir 380ms var(--saida) both; animation-delay: calc(120ms + var(--i, 0) * 40ms); }
     .abrir .links .sobe { animation-delay: calc(160ms + var(--i, 0) * 40ms); } /* os botões sobem logo depois da faixa */
+    /* prints flutuando: cada um no seu ritmo (--dur de 7 a 11 s) e na sua fase (--atraso negativo), 6 px de subida */
+    .print img { animation: flutuar var(--dur) ease-in-out var(--atraso) infinite; will-change: transform; }
   }
+  @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   @keyframes assentar { from { transform: scale(1.05); } to { transform: none; } }
   @keyframes surgir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes desenhar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -823,7 +810,7 @@
         <div class="nome-linha"><img class="bandeira" src="assets/bandeira-branca.png" width="279" height="295" alt=""><h1 class="nome" id="nome">Pesim</h1></div>
         <div class="horizonte" aria-hidden="true"></div>
       </div>
-      <p class="frase" id="frase">Celular no litoral</p>
+      <p class="frase" id="frase">A sua loja da maçã no litoral</p>
       <p class="local" id="local">📍Penha - SC</p>
       <!-- Cartão do vídeo (historia.videoUrl). Aparece mesmo com a história desligada.
            Vídeo próprio (.mp4, .m4v, .webm, padrão: video/pesim-loja.mp4, que em pesim.com.br é
@@ -841,60 +828,34 @@
           <span class="sr-only" id="video-aviso"> (abre o vídeo com som)</span>
         </a>
       </div>
-      <!-- Avaliações do Google: fixas no HTML (não vêm do NEXO), copiadas de site-links/avaliacoes-google.json -->
+      <!-- Avaliações do Google: fixas no HTML (não vêm do NEXO): prints de site-links/avaliacoes/ -->
       <section class="avaliacoes" aria-labelledby="t-avaliacoes">
         <div class="avaliacoes-topo">
           <h2 class="avaliacoes-titulo" id="t-avaliacoes">Avaliações no Google</h2>
           <p class="avaliacoes-nota">5,0 <span class="estrela" aria-hidden="true">★</span><span class="sr-only"> estrelas</span> em 531 avaliações</p>
         </div>
-        <ul class="avaliacoes-fila" role="list">
-          <li class="placa avaliacao" role="listitem">
-            <div class="autor">
-              <span class="avatar" aria-hidden="true">K</span>
-              <span class="autor-texto"><span class="autor-nome">Karoline B.</span><span class="autor-quando">dez. 2026</span></span>
-            </div>
-            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
-            <p class="avaliacao-texto">Pra mim é a melhor loja de iPhone da região! José tem um atendimento impecável! Sempre a número 01! Já comprei 04 aparelhos esse ano! Não tive problema com nenhum! Sempre atenciosos!</p>
+        <!-- Prints reais do Google (avaliacoes/*.webp; dados e texto do alt em avaliacoes-google.json). Variáveis de cada
+             print: celular --w, --lado, --rot, --mt (sobreposição), --dur e --atraso (flutuação); computador --x, --y,
+             --wd (cqw) e --rotd. Os prints ficam fora do Tab (tabindex=-1): a pílula embaixo leva ao mesmo lugar; o leitor
+             de tela lê cada print pelo alt. srcset: 640 px para tela 1x/2x e computador, @3x (960 px) para iPhone 3x. -->
+        <ul class="nuvem" role="list">
+          <li class="print" style="--w:82%;--lado:flex-start;--rot:-2.5deg;--mt:0px;--dur:8s;--atraso:0s;--x:0cqw;--y:0cqw;--wd:43cqw;--rotd:-3deg">
+            <a href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener" tabindex="-1" data-l="fixo-google"><img src="avaliacoes/karoline.webp" srcset="avaliacoes/karoline.webp 640w, avaliacoes/karoline@3x.webp 960w" sizes="(min-width: 900px) 300px, 84vw" width="640" height="500" loading="lazy" decoding="async" alt="Avaliação de Karoline no Google, 5 estrelas: Pra mim é a melhor loja de IPhone da região! José tem um atendimento impecável! Sempre a número 01! Já comprei 04 aparelhos esse ano! Não tive problema com nenhum! Sempre atenciosos ! A melhor loja para adquirir seu iPhone! Podem confiar !"><span class="sr-only"> (abre o Google)</span></a>
           </li>
-          <li class="placa avaliacao" role="listitem">
-            <div class="autor">
-              <span class="avatar" aria-hidden="true">J</span>
-              <span class="autor-texto"><span class="autor-nome">Jean G.</span><span class="autor-quando">dez. 2026</span></span>
-            </div>
-            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
-            <p class="avaliacao-texto">Por morar longe me preocupei com a garantia de um produto que comprei mas foi pura ansiedade a preocupação. Fui atendido pelo Pedro e juntos resolvemos. Recomendo.</p>
+          <li class="print" style="--w:80%;--lado:flex-end;--rot:2deg;--mt:-6px;--dur:10s;--atraso:-3s;--x:5cqw;--y:32.4cqw;--wd:40cqw;--rotd:2.5deg">
+            <a href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener" tabindex="-1" data-l="fixo-google"><img src="avaliacoes/erica.webp" srcset="avaliacoes/erica.webp 640w, avaliacoes/erica@3x.webp 960w" sizes="(min-width: 900px) 300px, 84vw" width="640" height="580" loading="lazy" decoding="async" alt="Avaliação de Érica no Google, 5 estrelas: Comprar com a Pesim já foi uma experiência excelente, atendimento impecável e aparelho ótimo. Mas agora, ao ter um problema técnico com o celular, eles me ganharam de vez. A garantia de 1 ano fez toda a diferença. Fizeram o conserto e ainda trocaram a capinha e a película. Sem dúvidas recomendo e quando trocar novamente de celular já tenho certeza que será com eles 👏"><span class="sr-only"> (abre o Google)</span></a>
           </li>
-          <li class="placa avaliacao" role="listitem">
-            <div class="autor">
-              <span class="avatar" aria-hidden="true">V</span>
-              <span class="autor-texto"><span class="autor-nome">Victória V.</span><span class="autor-quando">dez. 2026</span></span>
-            </div>
-            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
-            <p class="avaliacao-texto">Excelente loja! Desde o primeiro atendimento, me passou muita confiança e transparência. Fizeram uma ótima avaliação do meu Apple Watch na negociação, e todo o processo foi muito tranquilo e justo.</p>
+          <li class="print" style="--w:88%;--lado:center;--rot:-1deg;--mt:-4px;--dur:11s;--atraso:-6s;--x:57.5cqw;--y:6cqw;--wd:41cqw;--rotd:2deg">
+            <a href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener" tabindex="-1" data-l="fixo-google"><img src="avaliacoes/damiao.webp" srcset="avaliacoes/damiao.webp 640w, avaliacoes/damiao@3x.webp 960w" sizes="(min-width: 900px) 300px, 84vw" width="640" height="814" loading="lazy" decoding="async" alt="Avaliação de Damiao no Google, 5 estrelas: Loja excelente! Atendimento impecável do início ao fim. O vendedor super preparado, atencioso e conhecia muito bem os produtos. Comprei um iPhone 17 Pro Max na cor laranja e estou simplesmente apaixonado pelo aparelho. Recomendo demais a Pesim para quem busca qualidade e um atendimento de primeira! (com 2 fotos do iPhone 17 Pro Max laranja)"><span class="sr-only"> (abre o Google)</span></a>
           </li>
-          <li class="placa avaliacao" role="listitem">
-            <div class="autor">
-              <span class="avatar" aria-hidden="true">D</span>
-              <span class="autor-texto"><span class="autor-nome">Damiao S.</span><span class="autor-quando">nov. 2026</span></span>
-            </div>
-            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
-            <p class="avaliacao-texto">Loja excelente! Atendimento impecável do início ao fim. O vendedor super preparado, atencioso e conhecia muito bem os produtos. Comprei um iPhone 17 Pro Max na cor laranja e estou simplesmente apaixonado pelo aparelho.</p>
+          <li class="print" style="--w:78%;--lado:flex-start;--rot:3deg;--mt:-8px;--dur:7s;--atraso:-2s;--x:55cqw;--y:61cqw;--wd:37cqw;--rotd:-3deg">
+            <a href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener" tabindex="-1" data-l="fixo-google"><img src="avaliacoes/ana.webp" srcset="avaliacoes/ana.webp 640w, avaliacoes/ana@3x.webp 960w" sizes="(min-width: 900px) 300px, 84vw" width="640" height="300" loading="lazy" decoding="async" alt="Avaliação de Ana Julia no Google, 5 estrelas: Atendimento incrível e preços mais baratos que em lojas Market places"><span class="sr-only"> (abre o Google)</span></a>
           </li>
-          <li class="placa avaliacao" role="listitem">
-            <div class="autor">
-              <span class="avatar" aria-hidden="true">A</span>
-              <span class="autor-texto"><span class="autor-nome">Alessa M.</span><span class="autor-quando">dez. 2026</span></span>
-            </div>
-            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
-            <p class="avaliacao-texto">Uma ótima experiência, sempre explicam cada detalhe com paciência, mostram todos os aparelhos e as vantagens e desvantagens dependendo de qual for a sua intenção, dão dicas de como manter a boa saúde das baterias e cuidados dos aparelhos.</p>
+          <li class="print" style="--w:84%;--lado:flex-end;--rot:2deg;--mt:-8px;--dur:9s;--atraso:-4.5s;--x:56cqw;--y:81.5cqw;--wd:43cqw;--rotd:2.5deg">
+            <a href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener" tabindex="-1" data-l="fixo-google"><img src="avaliacoes/adriana.webp" srcset="avaliacoes/adriana.webp 640w, avaliacoes/adriana@3x.webp 960w" sizes="(min-width: 900px) 300px, 84vw" width="640" height="460" loading="lazy" decoding="async" alt="Avaliação de Adriana no Google, 5 estrelas: Minha experiência foi maravilhosa, atendimento excelente nota 1.000,super atenciosos em tudo.Super recomendo essa loja.Fiz a compra toda pelo wats,e me entregaram no dia seguinte com toda a segurança. Super profissionais parabéns."><span class="sr-only"> (abre o Google)</span></a>
           </li>
-          <li class="placa avaliacao" role="listitem">
-            <div class="autor">
-              <span class="avatar" aria-hidden="true">S</span>
-              <span class="autor-texto"><span class="autor-nome">Sonia M.</span><span class="autor-quando">dez. 2026</span></span>
-            </div>
-            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
-            <p class="avaliacao-texto">Loja com produtos excelentes, todos os meus produtos Apple adquiri com eles e com toda certeza foi a melhor escolha que fiz.</p>
+          <li class="print" style="--w:80%;--lado:flex-start;--rot:-1.5deg;--mt:-6px;--dur:10.5s;--atraso:-1.5s;--x:1cqw;--y:71.5cqw;--wd:42cqw;--rotd:-2deg">
+            <a href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener" tabindex="-1" data-l="fixo-google"><img src="avaliacoes/jard3l.webp" srcset="avaliacoes/jard3l.webp 640w, avaliacoes/jard3l@3x.webp 960w" sizes="(min-width: 900px) 300px, 84vw" width="640" height="460" loading="lazy" decoding="async" alt="Avaliação de JARD3L no Google, 5 estrelas: Ótimo atendimento, preços bons e uma avaliação muito justa nos aparelhos usados. Sempre fui bem atendido e achei o processo tranquilo. Recomendo a Pesim para quem procura celular novo ou quer vender ou trocar o aparelho usado!"><span class="sr-only"> (abre o Google)</span></a>
           </li>
         </ul>
         <a class="pilula avaliacoes-todas" data-l="fixo-google" href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
@@ -965,7 +926,7 @@
 {
   "versao": 0,
   "nome": "Pesim",
-  "frase": "Celular no litoral",
+  "frase": "A sua loja da maçã no litoral",
   "local": "📍Penha - SC",
   "fundo": { "foto": null, "previa": null, "escurecer": 35, "foco": "centro" },
   "links": [
