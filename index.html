@@ -212,6 +212,11 @@
     font-weight: 500;
     line-height: 1.25;
   }
+  /* Frase comprida (mais de 40 letras, o JS liga a classe): letra menor e a caixa com 17em, que é a largura da
+     primeira frase ("Confiança não se promete, se prova." mede 16,1em em Urbanist 500; com "Isso", 18em): sai uma
+     frase por linha. Sem text-wrap: balance de propósito: o balance escolhe as linhas mais iguais e quebraria em
+     "se / prova." (223 x 239 px em vez de 274 x 188). 17px cabe em 2 linhas até em tela de 320 px. */
+  .frase.longa { max-width: 17em; font-size: 17px; }
   .local {
     margin-top: 4px;
     color: rgba(255, 255, 255, .8);
@@ -659,6 +664,7 @@
     .identidade-corpo { --marca: clamp(116px, 10.5vw, 160px); }
     .horizonte { height: 3px; }
     .frase { margin-top: 20px; font-size: 26px; }
+    .frase.longa { font-size: 23px; }
     .local { margin-top: 6px; font-size: 17px; }
     /* Vídeo até 600 px; em tela baixa ele encolhe para caber inteiro na coluna fixa (nunca abaixo de 320 px) */
     .video {
@@ -810,7 +816,7 @@
         <div class="nome-linha"><img class="bandeira" src="assets/bandeira-branca.png" width="279" height="295" alt=""><h1 class="nome" id="nome">Pesim</h1></div>
         <div class="horizonte" aria-hidden="true"></div>
       </div>
-      <p class="frase" id="frase">A sua loja da maçã no litoral</p>
+      <p class="frase longa" id="frase">Confiança não se promete, se prova. Isso fazemos desde 2019.</p>
       <p class="local" id="local">📍Penha - SC</p>
       <!-- Cartão do vídeo (historia.videoUrl). Aparece mesmo com a história desligada.
            Vídeo próprio (.mp4, .m4v, .webm, padrão: video/pesim-loja.mp4, que em pesim.com.br é
@@ -926,7 +932,7 @@
 {
   "versao": 0,
   "nome": "Pesim",
-  "frase": "A sua loja da maçã no litoral",
+  "frase": "Confiança não se promete, se prova. Isso fazemos desde 2019.",
   "local": "📍Penha - SC",
   "fundo": { "foto": null, "previa": null, "escurecer": 35, "foco": "centro" },
   "links": [
@@ -1444,6 +1450,7 @@
     document.getElementById('nome').textContent = c.nome;
     var frase = document.getElementById('frase'), local = document.getElementById('local');
     frase.textContent = c.frase; frase.hidden = !c.frase;
+    frase.classList.toggle('longa', c.frase.length > 40); /* frase comprida: letra menor, uma frase por linha */
     local.textContent = c.local; local.hidden = !c.local;
     desenharLinks(c.links);
     desenharHistoria(c.historia);
