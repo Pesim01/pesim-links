@@ -32,9 +32,8 @@
      e só é baixada se uma delas aparecer -->
 <link rel="preload" href="assets/fontes/urbanist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://nexo-erp-production.up.railway.app" crossorigin>
-<!-- Vídeo da história: a capa vem do YouTube com a página; o player só entra depois que a página aparece -->
-<link rel="preconnect" href="https://i.ytimg.com">
-<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<!-- O vídeo da loja é da própria página (video/): não é pré-carregado aqui; o cartão pede só o começo dele -->
+
 
 <script>
   // Com JavaScript, a página espera o conteúdo (no máximo 500 ms) antes de aparecer.
@@ -411,6 +410,93 @@
   .video-toque:active .ouvir, .video-capa:active .play { transform: scale(.96); }
   .video-capa:focus-visible, .video-toque:focus-visible { outline-offset: -3px; }
 
+  /* Vídeo próprio da loja (.mp4, .m4v, .webm): toca sem som no próprio cartão, com ou sem JavaScript.
+     Celular: 4:5 na largura toda, recortado um pouco acima do meio (o rosto fica à vista). */
+  .video.arquivo { aspect-ratio: 4 / 5; background: #10131D; }
+  .video-midia {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    object-position: 50% 30%;
+    background: #10131D;
+  }
+  .video-linha { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .video-toque .play { display: none; }
+  /* Parado no pôster (menos movimento, ou o aparelho não deixou tocar sozinho): bolinha de play no lugar da pílula */
+  .video.parado .video-toque .play { display: grid; }
+  .video.parado .ouvir { display: none; }
+
+  /* ---------- Avaliações do Google (fixas no HTML, logo abaixo do vídeo) ---------- */
+  /* Celular: fila que desliza de lado, de ponta a ponta da tela, com a borda da próxima à vista.
+     Computador: grade (3 colunas quando a coluna tem largura; 2 ou 1 em tela mais estreita). */
+  .avaliacoes { align-self: stretch; min-width: 0; margin-top: 20px; }
+  .avaliacoes-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+  .avaliacoes-titulo { color: var(--texto); font: 600 15px/1.3 var(--corpo); }
+  .avaliacoes-nota {
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .estrela, .estrelas { color: #FBBC04; }
+  .avaliacoes-fila {
+    display: flex;
+    gap: 10px;
+    margin: 0 calc(-1 * var(--margem-d) - 4px) -24px calc(-1 * var(--margem) - 4px);
+    /* 28 px embaixo (24 devolvidos pela margem): a sombra das placas não é cortada pela rolagem */
+    padding: 12px calc(var(--margem-d) + 4px) 28px calc(var(--margem) + 4px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: calc(var(--margem) + 4px);
+    scrollbar-width: none;
+    list-style: none;
+  }
+  .avaliacoes-fila::-webkit-scrollbar { display: none; }
+  .avaliacao {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+    padding: 14px 16px;
+    text-shadow: none;
+  }
+  .autor { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .14);
+    color: var(--texto);
+    font: 600 16px/1 var(--corpo);
+  }
+  .autor-texto { display: flex; flex-direction: column; min-width: 0; }
+  .autor-nome { color: var(--texto); font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .autor-quando { color: var(--texto-3); font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .estrelas { display: block; margin-top: 10px; font-size: 14px; line-height: 1; letter-spacing: 1px; }
+  .avaliacao-texto { margin-top: 8px; color: var(--texto-2); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+  .avaliacoes .avaliacoes-todas {
+    position: relative;
+    z-index: 1; /* por cima do pé da fila (a margem negativa da sombra) */
+    display: flex;
+    width: 100%;
+    margin-top: 12px;
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
   /* ---------- Faixa de confiança (fixa no HTML) ---------- */
   .selos {
     display: grid;
@@ -579,13 +665,10 @@
       max-width: 1480px;
       padding: 0 clamp(40px, 6vw, 104px);
     }
+    /* A identidade (logotipo, vídeo em pé e avaliações) é mais alta que a tela: ela rola, e a pilha com a faixa e
+       os botões fica parada à direita enquanto isso */
     .identidade {
-      position: sticky;
-      top: 0;
-      align-self: start;
       justify-content: flex-start;
-      height: 100vh;
-      height: 100svh;
       min-height: 0;
       padding: clamp(56px, 13vh, 132px) 0 56px; /* o mesmo topo da pilha: a bandeira começa na linha do botão azul */
     }
@@ -599,8 +682,23 @@
       width: min(100%, 600px, max(320px, calc((100vh - clamp(56px, 13vh, 132px) - var(--marca) * 1.1 - 220px) * 16 / 9)));
       margin-top: 28px;
     }
+    /* Vídeo próprio em pé: 9:16 inteiro, à esquerda, com a altura da tela (até 640 px) */
+    .video.arquivo { width: auto; height: min(72vh, 640px); aspect-ratio: 9 / 16; }
+    .video.arquivo .video-midia { object-position: 50% 50%; }
+    .avaliacoes { margin-top: 28px; container-type: inline-size; }
+    .avaliacoes-fila {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin: 0;
+      padding: 12px 0 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+    @container (min-width: 440px) { .avaliacoes-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @container (min-width: 640px) { .avaliacoes-fila { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .avaliacoes .avaliacoes-todas { display: inline-flex; width: auto; }
     .selo-num { font-size: 24px; }
-    .pilha { padding: clamp(56px, 13vh, 132px) 0 56px; }
+    .pilha { position: sticky; top: 0; align-self: start; padding: clamp(56px, 13vh, 132px) 0 56px; }
     .rodape { margin-top: 48px; }
     .veu-topo {
       background:
@@ -623,6 +721,7 @@
     .abrir .identidade-corpo > :nth-child(2) { animation-delay: 30ms; }
     .abrir .identidade-corpo > :nth-child(3) { animation-delay: 60ms; }
     .abrir .identidade-corpo > :nth-child(4) { animation-delay: 90ms; }
+    .abrir .identidade-corpo > :nth-child(5) { animation-delay: 150ms; } /* avaliações: 60 ms depois do vídeo */
     .abrir .horizonte { animation: desenhar 520ms var(--saida) 180ms both; }
     .abrir .sobe { animation: subir 380ms var(--saida) both; animation-delay: calc(120ms + var(--i, 0) * 40ms); }
     .abrir .links .sobe { animation-delay: calc(160ms + var(--i, 0) * 40ms); } /* os botões sobem logo depois da faixa */
@@ -726,18 +825,80 @@
       </div>
       <p class="frase" id="frase">Celular no litoral</p>
       <p class="local" id="local">📍Penha - SC</p>
-      <!-- Cartão do vídeo (historia.videoUrl). Sem JavaScript a capa abre o YouTube; com JavaScript o script
-           põe o player sem som por cima depois que a página aparece. Aparece mesmo com a história desligada. -->
-      <div class="placa video" id="video">
-        <a class="video-capa" id="video-capa" data-l="fixo-video" href="https://youtu.be/DRdm_w9K2hU" target="_blank" rel="noopener">
-          <img class="video-img" id="video-img" src="https://i.ytimg.com/vi/DRdm_w9K2hU/maxresdefault.jpg" alt="" decoding="async" onerror="if(this.src.indexOf('/maxresdefault')>0)this.src=this.src.replace('/maxresdefault','/hqdefault')" onload="if(this.naturalWidth<200&amp;&amp;this.src.indexOf('/maxresdefault')>0)this.src=this.src.replace('/maxresdefault','/hqdefault')">
+      <!-- Cartão do vídeo (historia.videoUrl). Aparece mesmo com a história desligada.
+           Vídeo próprio (.mp4, .m4v, .webm, padrão: video/pesim-loja.mp4, que em pesim.com.br é
+           https://pesim.com.br/video/pesim-loja.mp4): toca sem som no próprio cartão, com ou sem JavaScript.
+           Sem JavaScript a capa por cima abre o vídeo com som; com JavaScript o toque liga o som ali mesmo.
+           YouTube: sem JavaScript a capa abre o YouTube; com JavaScript o script põe o player sem som por cima. -->
+      <div class="placa video arquivo" id="video">
+        <video class="video-midia" id="video-midia" src="video/pesim-loja.mp4" poster="video/pesim-loja.jpg" playsinline muted autoplay loop preload="metadata" aria-hidden="true" tabindex="-1"></video>
+        <a class="video-capa" id="video-capa" data-l="fixo-video" href="video/pesim-loja.mp4" target="_blank" rel="noopener">
+          <img class="video-img" id="video-img" alt="" decoding="async" hidden onerror="if(this.src.indexOf('/maxresdefault')>0)this.src=this.src.replace('/maxresdefault','/hqdefault')" onload="if(this.naturalWidth<200&amp;&amp;this.src.indexOf('/maxresdefault')>0)this.src=this.src.replace('/maxresdefault','/hqdefault')">
           <span class="video-info">
             <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-            <span class="video-titulo" id="video-titulo">Como comecei a Pesim aos 16 anos</span>
+            <span class="video-titulo" id="video-titulo">Conheça a Pesim</span>
           </span>
-          <span class="sr-only"> (vídeo no YouTube)</span>
+          <span class="sr-only" id="video-aviso"> (abre o vídeo com som)</span>
         </a>
       </div>
+      <!-- Avaliações do Google: fixas no HTML (não vêm do NEXO), copiadas de site-links/avaliacoes-google.json -->
+      <section class="avaliacoes" aria-labelledby="t-avaliacoes">
+        <div class="avaliacoes-topo">
+          <h2 class="avaliacoes-titulo" id="t-avaliacoes">Avaliações no Google</h2>
+          <p class="avaliacoes-nota">5,0 <span class="estrela" aria-hidden="true">★</span><span class="sr-only"> estrelas</span> em 531 avaliações</p>
+        </div>
+        <ul class="avaliacoes-fila" role="list">
+          <li class="placa avaliacao" role="listitem">
+            <div class="autor">
+              <span class="avatar" aria-hidden="true">K</span>
+              <span class="autor-texto"><span class="autor-nome">Karoline B.</span><span class="autor-quando">dez. 2026</span></span>
+            </div>
+            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
+            <p class="avaliacao-texto">Pra mim é a melhor loja de iPhone da região! José tem um atendimento impecável! Sempre a número 01! Já comprei 04 aparelhos esse ano! Não tive problema com nenhum! Sempre atenciosos!</p>
+          </li>
+          <li class="placa avaliacao" role="listitem">
+            <div class="autor">
+              <span class="avatar" aria-hidden="true">J</span>
+              <span class="autor-texto"><span class="autor-nome">Jean G.</span><span class="autor-quando">dez. 2026</span></span>
+            </div>
+            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
+            <p class="avaliacao-texto">Por morar longe me preocupei com a garantia de um produto que comprei mas foi pura ansiedade a preocupação. Fui atendido pelo Pedro e juntos resolvemos. Recomendo.</p>
+          </li>
+          <li class="placa avaliacao" role="listitem">
+            <div class="autor">
+              <span class="avatar" aria-hidden="true">V</span>
+              <span class="autor-texto"><span class="autor-nome">Victória V.</span><span class="autor-quando">dez. 2026</span></span>
+            </div>
+            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
+            <p class="avaliacao-texto">Excelente loja! Desde o primeiro atendimento, me passou muita confiança e transparência. Fizeram uma ótima avaliação do meu Apple Watch na negociação, e todo o processo foi muito tranquilo e justo.</p>
+          </li>
+          <li class="placa avaliacao" role="listitem">
+            <div class="autor">
+              <span class="avatar" aria-hidden="true">D</span>
+              <span class="autor-texto"><span class="autor-nome">Damiao S.</span><span class="autor-quando">nov. 2026</span></span>
+            </div>
+            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
+            <p class="avaliacao-texto">Loja excelente! Atendimento impecável do início ao fim. O vendedor super preparado, atencioso e conhecia muito bem os produtos. Comprei um iPhone 17 Pro Max na cor laranja e estou simplesmente apaixonado pelo aparelho.</p>
+          </li>
+          <li class="placa avaliacao" role="listitem">
+            <div class="autor">
+              <span class="avatar" aria-hidden="true">A</span>
+              <span class="autor-texto"><span class="autor-nome">Alessa M.</span><span class="autor-quando">dez. 2026</span></span>
+            </div>
+            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
+            <p class="avaliacao-texto">Uma ótima experiência, sempre explicam cada detalhe com paciência, mostram todos os aparelhos e as vantagens e desvantagens dependendo de qual for a sua intenção, dão dicas de como manter a boa saúde das baterias e cuidados dos aparelhos.</p>
+          </li>
+          <li class="placa avaliacao" role="listitem">
+            <div class="autor">
+              <span class="avatar" aria-hidden="true">S</span>
+              <span class="autor-texto"><span class="autor-nome">Sonia M.</span><span class="autor-quando">dez. 2026</span></span>
+            </div>
+            <span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span>
+            <p class="avaliacao-texto">Loja com produtos excelentes, todos os meus produtos Apple adquiri com eles e com toda certeza foi a melhor escolha que fiz.</p>
+          </li>
+        </ul>
+        <a class="pilula avaliacoes-todas" data-l="fixo-google" href="https://www.google.com/maps/place/Pesim+-+Loja+de+iPhones+E+Produtos+Apple+em+geral/@-26.7767364,-48.664177,17z/data=!4m8!3m7!1s0x94d8d3fff4cdfd27:0xdbeca8b64ebf6502!8m2!3d-26.7767364!4d-48.664177!9m1!1b1!16s%2Fg%2F11vb5mp03z" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
+      </section>
     </div>
   </header>
 
@@ -814,8 +975,8 @@
   "historia": {
     "mostrar": false,
     "texto": "A Pesim nasceu em Penha, no litoral norte de Santa Catarina, pelas mãos do Pedro Souza, que começou a empreender aos 16 anos vendendo celulares. Em 2022 virou loja de verdade: a Pesim Imports.\n\nHoje somos referência em iPhone na região: aparelhos novos e seminovos revisados, assistência técnica especializada, acessórios e garantia própria, com atendimento próximo e sem letra miúda.\n\nMais de 19 mil pessoas acompanham a Pesim no Instagram. Se você está em Penha, Piçarras, Navegantes, Itajaí ou Balneário Camboriú, vem tomar um café com a gente.",
-    "videoTitulo": "Como comecei a Pesim aos 16 anos",
-    "videoUrl": "https://youtu.be/DRdm_w9K2hU"
+    "videoTitulo": "Conheça a Pesim",
+    "videoUrl": "https://pesim.com.br/video/pesim-loja.mp4"
   },
   "loja": { "mostrar": false }
 }
@@ -968,8 +1129,24 @@
   var cartaoVideo = document.getElementById('video');
   var capaVideo = document.getElementById('video-capa');
   var imgVideo = document.getElementById('video-img');
+  var midia = document.getElementById('video-midia');
+  var avisoCapa = document.getElementById('video-aviso');
   var menosMovimento = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var vid = { url: null, id: null, inicio: 0, titulo: '', player: null, toque: null, liberado: false };
+  var vid = { url: null, id: null, arquivo: false, comSom: false, inicio: 0, titulo: '', player: null, toque: null, liberado: false };
+
+  // Vídeo próprio: o endereço termina em .mp4, .m4v ou .webm (sem contar ?... e #...)
+  function ehArquivo(url) {
+    try { return /\.(mp4|m4v|webm)$/i.test(new URL(url).pathname); } catch (e) { return false; }
+  }
+  // Capa do vídeo próprio: o mesmo endereço com .jpg (video/pesim-loja.mp4 → video/pesim-loja.jpg)
+  function posterDe(url) {
+    try {
+      var u = new URL(url);
+      u.hash = '';
+      u.pathname = u.pathname.replace(/\.(mp4|m4v|webm)$/i, '.jpg');
+      return u.href;
+    } catch (e) { return ''; }
+  }
 
   // Só YouTube: youtu.be/<ID>, youtube.com/watch?v=<ID>, youtube.com/shorts/<ID>; ID com 11 caracteres
   function idYouTube(url) {
@@ -1077,22 +1254,102 @@
     }
     f.tabIndex = -1;
     f.setAttribute('aria-hidden', 'true');
-    if (!vid.toque) {
-      var b = el('button', 'video-toque');
-      b.type = 'button';
-      b.setAttribute('data-l', 'fixo-video'); // o aviso de clique sai pelo caminho normal ([data-l])
-      var pilula = el('span', 'ouvir');
-      var som = icone('som');
-      som.removeAttribute('class');
-      pilula.appendChild(som);
-      pilula.appendChild(el('span', null, 'Toque para ouvir'));
-      b.appendChild(el('span', 'video-titulo'));
-      b.appendChild(pilula);
-      b.addEventListener('click', function () { montarPlayer(true); });
-      vid.toque = b;
-      cartaoVideo.appendChild(b);
-    }
+    if (!vid.toque) criarToque(function () { montarPlayer(true); });
     escreverTituloVideo();
+  }
+
+  // Botão transparente que cobre o cartão: título e a pílula "Toque para ouvir" (ou a bolinha de play, quando o
+  // vídeo está parado). Serve ao YouTube e ao vídeo próprio.
+  function criarToque(aoTocar) {
+    var b = el('button', 'video-toque');
+    b.type = 'button';
+    b.setAttribute('data-l', 'fixo-video'); // o aviso de clique sai pelo caminho normal ([data-l])
+    var linha = el('span', 'video-linha');
+    var play = el('span', 'play');
+    play.setAttribute('aria-hidden', 'true');
+    var tri = icone('play');
+    tri.removeAttribute('class');
+    play.appendChild(tri);
+    linha.appendChild(play);
+    linha.appendChild(el('span', 'video-titulo'));
+    var pilula = el('span', 'ouvir');
+    var som = icone('som');
+    som.removeAttribute('class');
+    pilula.appendChild(som);
+    pilula.appendChild(el('span', null, 'Toque para ouvir'));
+    b.appendChild(linha);
+    b.appendChild(pilula);
+    b.addEventListener('click', aoTocar);
+    vid.toque = b;
+    cartaoVideo.appendChild(b);
+  }
+
+  // ---------- Vídeo próprio (.mp4): o <video> do HTML ----------
+  // Sem som e em volta desde a primeira pintura (atributos do HTML). O toque recomeça do início com som e controles.
+  function parado(sim) { cartaoVideo.classList.toggle('parado', sim && !vid.comSom); }
+  function tocarSemSom() {
+    midia.muted = true;
+    var p;
+    try { p = midia.play(); } catch (e) { parado(true); return; }
+    if (p && p.catch) p.catch(function (e) {
+      // NotAllowedError = o aparelho não deixou tocar sozinho (ex.: iPhone com pouca bateria): fica a bolinha de play.
+      // AbortError = o endereço trocou no meio; o novo segue sozinho.
+      if (e && e.name === 'NotAllowedError') parado(true);
+    });
+  }
+  midia.addEventListener('playing', function () { parado(false); });
+
+  function ouvirArquivo() {
+    vid.comSom = true;
+    if (vid.toque) { vid.toque.remove(); vid.toque = null; }
+    cartaoVideo.classList.remove('parado');
+    midia.muted = false;
+    try { midia.currentTime = 0; } catch (e) {}
+    midia.controls = true;
+    midia.removeAttribute('aria-hidden');
+    midia.removeAttribute('tabindex');
+    midia.setAttribute('aria-label', vid.titulo);
+    var p;
+    try { p = midia.play(); } catch (e) {}
+    if (p && p.catch) p.catch(function () {}); // não tocou: os controles ficam à vista para a pessoa tocar
+    try { midia.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function montarArquivo() {
+    // O endereço do HTML já é o mesmo do padrão em pesim.com.br: compara o endereço completo para não recarregar
+    if (midia.src !== vid.url) midia.src = vid.url;
+    var capa = posterDe(vid.url);
+    if (midia.poster !== capa) midia.poster = capa;
+    midia.hidden = false;
+    midia.loop = true;
+    midia.controls = false;
+    midia.setAttribute('aria-hidden', 'true'); // enquanto toca sem som, quem fala pelo cartão é o botão
+    midia.tabIndex = -1;
+    midia.removeAttribute('aria-label');
+    capaVideo.hidden = true; // a capa (link) é só para quem está sem JavaScript
+    if (!vid.toque) criarToque(ouvirArquivo);
+    if (menosMovimento) {
+      // Menos movimento: nada toca sozinho; fica o pôster com a bolinha de play
+      midia.autoplay = false;
+      midia.pause();
+      parado(true);
+    } else {
+      midia.autoplay = true;
+      tocarSemSom();
+    }
+  }
+
+  function desmontarArquivo() {
+    vid.comSom = false;
+    cartaoVideo.classList.remove('parado');
+    capaVideo.hidden = false;
+    if (midia.hidden) return;
+    midia.pause();
+    midia.removeAttribute('src');
+    midia.removeAttribute('poster');
+    midia.controls = false;
+    midia.hidden = true;
+    try { midia.load(); } catch (e) {} // solta o arquivo que estava carregando
   }
 
   // Um título, todos os lugares: capa, botão e o nome do quadro
@@ -1108,15 +1365,18 @@
   function desenharVideo(h) {
     cartaoVideo.hidden = !h.videoUrl;
     vid.titulo = h.videoTitulo || 'Assistir ao vídeo';
-    if (!h.videoUrl) { desmontarPlayer(); vid.url = vid.id = null; return; }
+    if (!h.videoUrl) { desmontarPlayer(); desmontarArquivo(); vid.url = vid.id = null; vid.arquivo = false; return; }
     if (h.videoUrl !== vid.url) {
       // Vídeo novo (ou o primeiro): capa nova e, se já pode, o player recomeça
       desmontarPlayer();
       vid.url = h.videoUrl;
-      vid.id = idYouTube(h.videoUrl);
+      vid.arquivo = ehArquivo(h.videoUrl);
+      vid.id = vid.arquivo ? null : idYouTube(h.videoUrl);
       vid.inicio = inicioDo(h.videoUrl, vid.id);
       apontar(capaVideo, h.videoUrl);
-      cartaoVideo.classList.toggle('generico', !vid.id);
+      avisoCapa.textContent = vid.arquivo ? ' (abre o vídeo com som)' : vid.id ? ' (vídeo no YouTube)' : ' (abre o vídeo)';
+      cartaoVideo.classList.toggle('arquivo', vid.arquivo);
+      cartaoVideo.classList.toggle('generico', !vid.id && !vid.arquivo);
       imgVideo.hidden = !vid.id;
       if (vid.id) {
         // Mesma capa do HTML (ou a hqdefault, se a grande faltou): não pede de novo
@@ -1124,7 +1384,11 @@
       } else {
         imgVideo.removeAttribute('src');
       }
-      if (vid.liberado && vid.id && !menosMovimento) montarPlayer(false);
+      if (vid.arquivo) { vid.comSom = false; montarArquivo(); }
+      else {
+        desmontarArquivo();
+        if (vid.liberado && vid.id && !menosMovimento) montarPlayer(false);
+      }
     }
     escreverTituloVideo();
   }
