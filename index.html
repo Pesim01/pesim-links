@@ -638,6 +638,58 @@
   .rodape p + p { margin-top: 10px; }
   .rodape span { display: block; }
 
+  /* Linha dos cookies da Meta: só com o pixel ligado ou recusado (contrato, seção 7) */
+  #linha-meta { text-wrap: balance; }
+  #linha-meta-texto { display: inline; }
+  .mudar {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    font-weight: 600;
+    text-shadow: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .mudar::after { content: ""; position: absolute; inset: -12px -14px; } /* 44 px de toque sem crescer a linha */
+
+  /* ---------- Aviso de permissão da Meta: cartão flutuante no pé ---------- */
+  /* Vidro próprio, mais fechado que o da .placa: por baixo dele passam os prints brancos das avaliações */
+  .permissao {
+    position: fixed;
+    z-index: 5;
+    left: var(--margem);
+    right: var(--margem-d);
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: 528px;
+    margin: 0 auto;
+    padding: 14px 14px 12px;
+    border-radius: 18px;
+    background: rgba(24, 29, 48, .95);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 16px 40px -10px rgba(0, 0, 0, .6);
+    transition: opacity 160ms ease;
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .permissao { background: rgba(24, 29, 48, .96); }
+  }
+  .permissao.saindo { opacity: 0; pointer-events: none; }
+  .permissao p {
+    padding: 0 4px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 13px; /* 375 px: fecha em duas linhas cheias (com 14 sobrava "por aqui." sozinho) */
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .permissao-acoes { display: flex; gap: 8px; margin-top: 10px; }
+  .permissao .pilula { font-size: 15px; }
+  .permissao .aceitar { background: rgba(255, 255, 255, .18); }
+  .permissao .agora-nao { background: none; color: rgba(255, 255, 255, .8); }
+
   .sr-only {
     position: absolute;
     width: 1px; height: 1px;
@@ -652,6 +704,9 @@
     outline: 2px solid var(--azul-claro);
     outline-offset: 3px;
   }
+
+  /* Com o aviso aberto a página ganha folga no fim: dá para rolar o rodapé para cima dele */
+  @media (max-width: 899px) { .com-aviso .pilha { padding-bottom: calc(190px + env(safe-area-inset-bottom)); } }
 
   /* ---------- Computador: identidade fixa à esquerda, pilha rola à direita ---------- */
   @media (min-width: 900px) {
@@ -698,6 +753,14 @@
     .selo-num { font-size: 24px; }
     .pilha { position: sticky; top: 0; align-self: start; padding: clamp(56px, 13vh, 132px) 0 56px; }
     .rodape { margin-top: 48px; }
+    /* Embaixo da coluna dos botões, na mesma largura dela */
+    .permissao {
+      left: auto;
+      right: calc(clamp(40px, 6vw, 104px) + max(0px, (100vw - 1480px) / 2));
+      bottom: 32px;
+      width: 440px;
+    }
+    .permissao p { font-size: 14px; }
     .veu-topo {
       background:
         linear-gradient(90deg, rgba(10, 14, 30, .8) 0%, rgba(10, 14, 30, .55) 30%, rgba(10, 14, 30, 0) 60%),
@@ -725,6 +788,9 @@
     .abrir .links .sobe { animation-delay: calc(160ms + var(--i, 0) * 40ms); } /* os botões sobem logo depois da faixa */
     /* prints flutuando: cada um no seu ritmo (--dur de 7 a 11 s) e na sua fase (--atraso negativo), 6 px de subida */
     .print img { animation: flutuar var(--dur) ease-in-out var(--atraso) infinite; will-change: transform; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .permissao { animation: subir 380ms var(--saida) backwards; }
   }
   @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   @keyframes assentar { from { transform: scale(1.05); } to { transform: none; } }
@@ -813,6 +879,15 @@
     <div class="veu-topo"></div>
     <div class="veu-base"></div>
     <div class="veu-rolagem" id="veu-rolagem"></div>
+  </div>
+</div>
+
+<div class="permissao" id="permissao" role="dialog" aria-labelledby="permissao-titulo" aria-describedby="permissao-texto" hidden>
+  <h2 class="sr-only" id="permissao-titulo">Cookies da Meta</h2>
+  <p id="permissao-texto">A Pesim usa cookies da Meta para medir as visitas e mostrar anúncios para quem passou por aqui.</p>
+  <div class="permissao-acoes">
+    <button class="pilula agora-nao" id="permissao-nao" type="button">Agora não</button>
+    <button class="pilula aceitar" id="permissao-sim" type="button">Aceitar</button>
   </div>
 </div>
 
@@ -933,6 +1008,7 @@
     <footer class="rodape sobe" style="--i:7">
       <p><span>Pesim Imports Comercio Ltda</span><span>CNPJ 48.050.713/0001-96</span></p>
       <p><span>Rodovia Paulo Stuart Wright, 239, Sala 201,</span><span>Centro, Penha/SC, CEP 88385-000</span><span>(47) 99113-0102</span></p>
+      <p id="linha-meta" hidden><span id="linha-meta-texto">Esta página usa cookies da Meta para medir visitas e anúncios.</span> <button class="mudar" id="permissao-mudar" type="button" aria-label="Mudar a escolha sobre os cookies da Meta">Mudar</button></p>
     </footer>
   </main>
 </div>
@@ -954,7 +1030,8 @@
     "videoTitulo": "Conheça a Pesim",
     "videoUrl": "https://pesim.com.br/video/pesim-loja.mp4"
   },
-  "loja": { "mostrar": false }
+  "loja": { "mostrar": false },
+  "medicao": { "metaPixel": "", "pedirPermissao": true }
 }
 </script>
 
@@ -970,6 +1047,7 @@
   var ORIGEM_NEXO = 'https://nexo-erp-production.up.railway.app';
   var CHAVE_CONTEUDO = 'pesim-links:conteudo';
   var CHAVE_VISITANTE = 'pesim-links:visitante';
+  var CHAVE_PERMISSAO = 'pesim-links:permissao';
   var ICONES = ['whatsapp', 'instagram', 'pino', 'chave', 'troca', 'youtube', 'telefone', 'sacola', 'etiqueta', 'estrela', 'tiktok', 'link'];
   var FOCO = { topo: '50% 0%', centro: '50% 50%', base: '50% 100%' };
   var NS = 'http://www.w3.org/2000/svg';
@@ -1016,6 +1094,7 @@
     });
     var f = d.fundo && typeof d.fundo === 'object' ? d.fundo : {};
     var h = d.historia && typeof d.historia === 'object' ? d.historia : {};
+    var m = d.medicao && typeof d.medicao === 'object' ? d.medicao : {};
     var escurecer = Number(f.escurecer);
     return {
       versao: typeof d.versao === 'number' ? d.versao : 0,
@@ -1035,7 +1114,11 @@
         videoTitulo: texto(h.videoTitulo, 60),
         videoUrl: urlSegura(h.videoUrl, ['https:', 'http:'])
       },
-      loja: { mostrar: !(d.loja && d.loja.mostrar === false) }
+      loja: { mostrar: !(d.loja && d.loja.mostrar === false) },
+      medicao: {
+        metaPixel: typeof m.metaPixel === 'string' && /^[0-9]{8,20}$/.test(m.metaPixel) ? m.metaPixel : '',
+        pedirPermissao: m.pedirPermissao !== false // na dúvida, pergunta
+      }
     };
   }
 
@@ -1580,7 +1663,9 @@
     aplicarFundo(c.fundo);
   }
 
+  var apareceu = 0; // hora em que a página apareceu (os segundos do aviso de clique contam daqui)
   function mostrar(animar) {
+    if (!apareceu) apareceu = Date.now();
     // Só anima na primeira vez; se a rede de segurança já mostrou, não repete
     if (animar && !html.classList.contains('pronta')) {
       html.classList.add('abrir');
@@ -1607,17 +1692,24 @@
     try { crypto.getRandomValues(b); } catch (e) { for (var i = 0; i < 8; i++) b[i] = Math.random() * 256 | 0; }
     return Array.prototype.map.call(b, function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('');
   }
-  var visitante = ler(CHAVE_VISITANTE);
-  if (!/^[0-9a-f]{16}$/.test(visitante || '')) { visitante = aleatorio(); gravar(CHAVE_VISITANTE, visitante); }
+  var visitante = ler(CHAVE_VISITANTE), primeiraVez = false;
+  if (!/^[0-9a-f]{16}$/.test(visitante || '')) { visitante = aleatorio(); primeiraVez = true; gravar(CHAVE_VISITANTE, visitante); }
   var veioDe = '';
   try { if (document.referrer) veioDe = new URL(document.referrer).hostname; } catch (e) {}
-  var utm = (params.get('utm_source') || '').slice(0, 60);
+  function doEndereco(nome) { return (params.get(nome) || '').slice(0, 60); }
+  // Dados do carregamento, iguais na visita e no clique (contrato, seção 3); os vazios não vão no corpo
+  var extras = {
+    um: doEndereco('utm_medium'), uc: doEndereco('utm_campaign'), ut: doEndereco('utm_content'),
+    f: params.get('fbclid') ? 1 : 0, n: primeiraVez ? 1 : 0, i: (navigator.language || '').slice(0, 8)
+  };
 
   function avisar(tipo, link) {
     if (previa) return;
     var corpo = { t: tipo };
     if (link) corpo.l = link;
-    corpo.v = visitante; corpo.r = veioDe; corpo.u = utm;
+    corpo.v = visitante; corpo.r = veioDe; corpo.u = doEndereco('utm_source');
+    Object.keys(extras).forEach(function (k) { if (extras[k]) corpo[k] = extras[k]; });
+    if (tipo === 'c') corpo.s = apareceu ? Math.min(3600, Math.max(0, Math.floor((Date.now() - apareceu) / 1000))) : 0;
     var dados = JSON.stringify(corpo), url = API + '/api/pagina-links/evento';
     try { if (navigator.sendBeacon && navigator.sendBeacon(url, dados)) return; } catch (e) {}
     try {
@@ -1628,10 +1720,131 @@
   function aoClicar(e) {
     if (e.type === 'auxclick' && e.button !== 1) return;
     var alvo = e.target.closest && e.target.closest('[data-l]');
-    if (alvo) avisar('c', alvo.getAttribute('data-l'));
+    if (!alvo) return;
+    avisar('c', alvo.getAttribute('data-l'));
+    if (!previa) cliqueNaMeta(alvo);
   }
   document.addEventListener('click', aoClicar);
   document.addEventListener('auxclick', aoClicar);
+
+  // ---------- Pixel da Meta e permissão do visitante (contrato, seção 7) ----------
+  var TRINTA_DIAS = 30 * 24 * 60 * 60 * 1000;
+  var TITULO_FIXO = {
+    'fixo-telefone': 'Telefone', 'fixo-whatsapp-loja': 'WhatsApp', 'fixo-copiar-endereco': 'Copiar endereço',
+    'fixo-video': 'Vídeo da loja', 'fixo-google': 'Avaliações no Google'
+  };
+  var MAPA = /^https?:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+\/|maps\.app\.goo\.gl\/|goo\.gl\/maps|maps\.apple\.com\/|([a-z]+\.)?waze\.com\/)/i;
+  var medicao = { metaPixel: '', pedirPermissao: true };
+  var medicaoValendo = false; // só depois de o NEXO responder (ou de 1,5 s, com o que houver no aparelho)
+  var pixelLigado = false, reaberto = false, relogioAviso = null;
+  var cartaoPermissao = document.getElementById('permissao');
+  var linhaMeta = document.getElementById('linha-meta');
+  var escolha = null; // também na memória: sem localStorage (aba anônima), a escolha vale nesta abertura
+  if (!previa) { try { escolha = JSON.parse(ler(CHAVE_PERMISSAO)); } catch (e) {} }
+  if (emLocal) window.__fbqChamadas = [];
+
+  function escolhaValida() {
+    if (!escolha) return null;
+    if (escolha.e === 'sim') return 'sim';
+    // Math.abs: relógio do aparelho acertado para trás não estica o prazo
+    return escolha.e === 'nao' && Math.abs(Date.now() - escolha.em) < TRINTA_DIAS ? 'nao' : null;
+  }
+  // "Agora não" vale mesmo quando o dono não pede permissão (a pessoa pode ter recusado pelo "Mudar")
+  function podeMedir() {
+    var e = escolhaValida();
+    return !previa && medicaoValendo && !!medicao.metaPixel && e !== 'nao' && (e === 'sim' || !medicao.pedirPermissao);
+  }
+  function mandar(tipo, nome, dados) {
+    try { window.fbq(tipo, nome, dados || {}, { eventID: aleatorio() }); } catch (e) {}
+  }
+  function ligarPixel() {
+    if (pixelLigado || !podeMedir()) return;
+    pixelLigado = true;
+    try {
+      if (emLocal) {
+        window.fbq = function () { window.__fbqChamadas.push(Array.prototype.slice.call(arguments)); };
+      } else {
+        // O código da Meta: a fila guarda as chamadas até o fbevents.js chegar
+        var n = window.fbq = function () { if (n.callMethod) n.callMethod.apply(n, arguments); else n.queue.push(arguments); };
+        if (!window._fbq) window._fbq = n;
+        n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        var js = document.createElement('script');
+        js.async = true;
+        js.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(js);
+      }
+      // Sem os eventos automáticos da Meta (texto de botão, dados da página): só sai o que está no contrato
+      window.fbq('set', 'autoConfig', false, medicao.metaPixel);
+      window.fbq('init', medicao.metaPixel);
+    } catch (e) {}
+    mandar('track', 'PageView');
+  }
+  function cliqueNaMeta(alvo) {
+    if (!medicaoValendo) valerMedicao(); // clicou antes da resposta do NEXO: vale o que já se sabe
+    if (!pixelLigado || !podeMedir()) return;
+    var id = alvo.getAttribute('data-l'), url = alvo.href || '', t = alvo.querySelector('.titulo');
+    var dados = { link: id, titulo: TITULO_FIXO[id] || (t ? t.textContent : id) };
+    mandar('trackCustom', 'CliqueNoLink', dados);
+    if (ehWhatsApp(url) || /^tel:/i.test(url)) mandar('track', 'Contact', dados);
+    // O link das avaliações é do Google Maps, mas quem toca quer ler avaliação, não achar a loja
+    else if (id !== 'fixo-google' && (alvo.querySelector('use[href="#i-pino"]') || MAPA.test(url))) mandar('track', 'FindLocation', dados);
+  }
+
+  function abrirAviso() {
+    cartaoPermissao.classList.remove('saindo');
+    cartaoPermissao.hidden = false;
+    html.classList.add('com-aviso');
+  }
+  function fecharAviso() {
+    html.classList.remove('com-aviso');
+    if (cartaoPermissao.hidden) return;
+    cartaoPermissao.classList.add('saindo');
+    setTimeout(function () { if (cartaoPermissao.classList.contains('saindo')) cartaoPermissao.hidden = true; }, 180);
+  }
+  // Uma função só decide o que aparece e se o pixel liga, a partir da medição e da escolha
+  function atualizarMedicao() {
+    var e = escolhaValida(), tem = medicaoValendo && !!medicao.metaPixel;
+    clearTimeout(relogioAviso);
+    linhaMeta.hidden = !(tem && (e || !medicao.pedirPermissao));
+    document.getElementById('linha-meta-texto').textContent = e === 'nao'
+      ? 'Você recusou os cookies da Meta nesta página.'
+      : 'Esta página usa cookies da Meta para medir visitas e anúncios.';
+    if (tem && (reaberto || (medicao.pedirPermissao && !e))) {
+      // Na primeira vez, espera a abertura da página terminar
+      if (reaberto || previa) abrirAviso();
+      else relogioAviso = setTimeout(abrirAviso, Math.max(0, apareceu + 1300 - Date.now()));
+    } else fecharAviso();
+    ligarPixel();
+  }
+  function valerMedicao(m) {
+    if (m) medicao = m;
+    medicaoValendo = true;
+    atualizarMedicao();
+  }
+  function escolher(e) {
+    if (previa) return;
+    var voltarFoco = reaberto;
+    escolha = { e: e, em: Date.now() };
+    gravar(CHAVE_PERMISSAO, JSON.stringify(escolha));
+    reaberto = false;
+    if (e === 'nao') {
+      // Quem tinha aceitado e mudou de ideia: os cookies da Meta desta página saem do aparelho
+      ['_fbp', '_fbc'].forEach(function (c) {
+        document.cookie = c + '=; max-age=0; path=/';
+        document.cookie = c + '=; max-age=0; path=/; domain=.pesim.com.br';
+      });
+    }
+    atualizarMedicao();
+    if (voltarFoco) document.getElementById('permissao-mudar').focus({ preventScroll: true });
+  }
+  document.getElementById('permissao-sim').addEventListener('click', function () { escolher('sim'); });
+  document.getElementById('permissao-nao').addEventListener('click', function () { escolher('nao'); });
+  document.getElementById('permissao-mudar').addEventListener('click', function () {
+    if (previa) return;
+    reaberto = true;
+    atualizarMedicao();
+    document.getElementById('permissao-nao').focus({ preventScroll: true });
+  });
 
   // ---------- Copiar endereço ----------
   (function () {
@@ -1670,6 +1883,7 @@
     // Prévia do editor do NEXO: nada de buscar, guardar ou contar; o conteúdo chega por mensagem
     aplicar(padrao);
     mostrar(false);
+    valerMedicao(padrao.medicao);
     if (emQuadro) {
       window.addEventListener('message', function (e) {
         var origemOk = e.origin === ORIGEM_NEXO || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(e.origin);
@@ -1677,7 +1891,7 @@
         var m = e.data;
         if (!m || m.tipo !== 'pesim-links:previa') return;
         var c = limpar(m.dados);
-        if (c) aplicar(c);
+        if (c) { aplicar(c); valerMedicao(c.medicao); }
       });
       window.parent.postMessage({ tipo: 'pesim-links:pronta' }, '*');
     }
@@ -1690,6 +1904,9 @@
   var espera = null;
   if (guardado) mostrar(true);
   else espera = setTimeout(function () { mostrar(true); }, 500);
+
+  medicao = (guardado || padrao).medicao;
+  var esperaMedicao = setTimeout(valerMedicao, 1500);
 
   // A pessoa já mexeu na página? (tocou, clicou ou rolou mais de 40 px)
   var mexeu = false;
@@ -1709,10 +1926,13 @@
       // e aparece inteiro na próxima visita.
       if (html.classList.contains('pronta') && (mexeu || window.scrollY > 40)) aplicarFundo(c.fundo);
       else aplicar(c);
+      medicao = c.medicao;
     })
     .catch(function () {})
     .then(function () {
       if (espera) { clearTimeout(espera); espera = null; mostrar(true); }
+      clearTimeout(esperaMedicao);
+      valerMedicao();
     });
 
   avisar('v');
